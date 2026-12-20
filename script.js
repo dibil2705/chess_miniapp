@@ -320,11 +320,13 @@ function setupAudioUnlock(){
 function preloadImage(url){
   return new Promise((resolve) => {
     let settled = false;
-    const finalize = () => {
+    const timeout = setTimeout(finalize, 3000);
+    function finalize(){
       if (settled) return;
       settled = true;
+      clearTimeout(timeout);
       resolve(url);
-    };
+    }
     const img = new Image();
     img.decoding = 'async';
     img.loading = 'eager';
@@ -713,30 +715,62 @@ function formatDuration(ms){
 }
 
 function getPuzzleKey(data){
+  if (!data) return '';
   const directKey = data?.url || data?.id || '';
   if (directKey) return String(directKey).trim();
   return `${data?.fen || ''}|${data?.pgn || ''}|${data?.title || ''}`.trim();
 }
 
+function getPuzzleIdentityKeys(data){
+  const keys = [getPuzzleKey(data)];
+  const position = String(data?.fen || '').trim().split(/\s+/);
+  if (position.length >= 2) keys.push(`position:${position[0]} ${position[1]}`);
+  return keys.filter(Boolean);
+}
+
+function isDuplicatePuzzle(data, blocked){
+  return getPuzzleIdentityKeys(data).some(key => blocked.has(key));
+}
+
+function preparePuzzle(data){
+  if (!data?.fen || !isValidPuzzleFen(data.fen)) throw new Error('В задаче некорректная позиция.');
+  const fenTag = (String(data.pgn || '').match(/\[FEN\s+"([^"]+)"\]/i) || [])[1];
+  if (fenTag && fenTag.trim().split(/\s+/).slice(0,4).join(' ') !== data.fen.trim().split(/\s+/).slice(0,4).join(' ')){
+    throw new Error('Решение не соответствует начальной позиции.');
+  }
+  const solution = parseSolutionMovesFromPgn(data.pgn || '', data.fen);
+  if (solution.error || !solution.moves.length) throw new Error(solution.error || 'В задаче нет решения.');
+  return {data, solution};
+}
+
 async function fetchChessComRandomPuzzleAvoidingDuplicate(excludeKeys = [], maxAttempts = 7){
-  const blocked = new Set(
-    (excludeKeys instanceof Set ? Array.from(excludeKeys) : (Array.isArray(excludeKeys) ? excludeKeys : [excludeKeys]))
-      .map(item => String(item || '').trim())
-      .filter(Boolean)
-  );
-  let lastData = null;
-  for (let attempt = 0; attempt < maxAttempts; attempt += 1){
-    const bust = `${Date.now()}_${attempt}`;
-    const res = await fetch(`https://api.chess.com/pub/puzzle/random?cb=${encodeURIComponent(bust)}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    lastData = data;
-    const key = getPuzzleKey(data);
-    if (!key || !blocked.has(key)){
-      return data;
+  const blocked = new Set(excludeKeys);
+  let duplicate = false;
+  let lastError = null;
+  for (let attempt = 0; attempt <= maxAttempts; attempt += 1){
+    const dailyFallback = attempt === maxAttempts;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const bust = `${Date.now()}_${attempt}`;
+      const endpoint = dailyFallback ? 'https://api.chess.com/pub/puzzle' : 'https://api.chess.com/pub/puzzle/random';
+      const res = await fetch(`${endpoint}?cb=${encodeURIComponent(bust)}`, {signal:controller.signal, cache:'no-store'});
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (isDuplicatePuzzle(data, blocked)){
+        duplicate = true;
+        continue;
+      }
+      return preparePuzzle(data);
+    } catch (error){
+      lastError = error;
+      // Avoid a long retry loop when the network or service is unavailable.
+      if (attempt >= 1 && !dailyFallback) attempt = maxAttempts - 1;
+    } finally {
+      clearTimeout(timeout);
     }
   }
-  return lastData;
+  throw new Error(duplicate ? 'Chess.com вернул уже показанную задачу.' : (lastError?.message || 'Задача недоступна.'));
 }
 
 function normalizeWeeklyPuzzleSet(raw){
@@ -746,9 +780,9 @@ function normalizeWeeklyPuzzleSet(raw){
     : [];
   const seenKeys = new Set();
   const puzzles = source.filter(item => {
-    const key = getPuzzleKey(item) || String(item.fen || '').trim();
-    if (!key || seenKeys.has(key)) return false;
-    seenKeys.add(key);
+    const keys = getPuzzleIdentityKeys(item);
+    if (!keys.length || keys.some(key => seenKeys.has(key))) return false;
+    keys.forEach(key => seenKeys.add(key));
     return true;
   });
   if (!puzzles.length) return null;
@@ -760,22 +794,15 @@ function normalizeWeeklyPuzzleSet(raw){
 }
 
 function getAssignedPuzzleForCurrentQuota(options = {}){
-  const { skipCurrent = false } = options;
+  const { skipCurrent = false, excludedKeys = new Set() } = options;
   const normalizedSet = normalizeWeeklyPuzzleSet(weeklyPuzzleSet);
   if (!normalizedSet) return null;
   weeklyPuzzleSet = normalizedSet;
   const quota = getQuotaInfo();
   let index = Math.max(0, Number(quota?.state?.started) || 0);
-  if (skipCurrent && puzzleData){
-    const currentKey = getPuzzleKey(puzzleData);
-    while (index < normalizedSet.puzzles.length){
-      const candidate = normalizedSet.puzzles[index];
-      if (getPuzzleKey(candidate) !== currentKey){
-        break;
-      }
-      index += 1;
-    }
-  }
+  const blocked = new Set(excludedKeys);
+  if (skipCurrent) getPuzzleIdentityKeys(puzzleData).forEach(key => blocked.add(key));
+  while (index < normalizedSet.puzzles.length && isDuplicatePuzzle(normalizedSet.puzzles[index], blocked)) index += 1;
   if (index >= normalizedSet.puzzles.length) return null;
   const puzzle = normalizedSet.puzzles[index];
   return puzzle && puzzle.fen ? puzzle : null;
@@ -947,7 +974,7 @@ function parseStoredJson(key){
 }
 
 function isValidStoredPuzzleState(state){
-  return Boolean(state?.puzzleData && state?.boardFen);
+  return Boolean(state?.puzzleData && isValidPuzzleFen(state.puzzleData.fen) && isValidPuzzleFen(state.boardFen));
 }
 
 function isPuzzleStateFreshForCurrentDay(state){
@@ -1055,6 +1082,7 @@ function getCloudStateSavedAt(appState){
 }
 
 function shouldAcceptCloudState(appState){
+  if (puzzleLoading) return false;
   if (appBootstrapComplete && Date.now() < cloudStateIgnoreUntil) return false;
   const cloudSavedAt = getCloudStateSavedAt(appState);
   if (!cloudSavedAt) return true;
@@ -1111,7 +1139,7 @@ function applyCloudState(appState){
       });
     }
     if (Object.prototype.hasOwnProperty.call(state, 'puzzle')){
-      if (state.puzzle?.puzzleData && state.puzzle?.boardFen){
+      if (isValidStoredPuzzleState(state.puzzle)){
         localStorage.setItem(getPuzzleStorageKey(), JSON.stringify(state.puzzle));
       }
     }
@@ -1192,7 +1220,7 @@ function getCloudPuzzleFromState(appState){
 }
 
 function shouldHydratePuzzleFromCloud(cloudPuzzle){
-  if (!cloudPuzzle?.puzzleData || !cloudPuzzle?.boardFen) return false;
+  if (!isValidStoredPuzzleState(cloudPuzzle)) return false;
   const localPuzzleState = buildCurrentPuzzleState() || getStoredPuzzleState();
   const cloudPuzzleKey = getPuzzleKey(cloudPuzzle?.puzzleData || null) || '';
   const currentPuzzleKey = getPuzzleKey(puzzleData || null) || '';
@@ -1423,15 +1451,30 @@ function parseFenState(fen){
   return { board, active, castling, enPassant };
 }
 
+function isValidPuzzleFen(fen){
+  if (typeof fen !== 'string') return false;
+  const [placement, turn] = fen.trim().split(/\s+/);
+  if (!/^[prnbqkPRNBQK1-8/]+$/.test(placement || '') || !['w','b'].includes(turn)) return false;
+  try {
+    const board = fenToBoard(fen.trim());
+    const pieces = board.flat();
+    return pieces.filter(piece => piece === 'K').length === 1 && pieces.filter(piece => piece === 'k').length === 1;
+  } catch (_) {
+    return false;
+  }
+}
+
 function loadPositionFromFen(fen, options = {}){
-  const { preservePuzzleProgress = false } = options;
+  const { preservePuzzleProgress = false, persist = true } = options;
   cancelPendingAutoOpponentMove();
   const parsed = parseFenState(fen);
   boardState = parsed.board;
   activeColor = parsed.active;
   castlingRights = parsed.castling;
   enPassantTarget = parsed.enPassant || '-';
-  resetMoveHistory(fen);
+  historyStartFen = fen;
+  moveHistory = [];
+  if (persist) persistMoveHistory();
   const hasSolution = puzzleSolutionMoves.length > 0;
   if (!preservePuzzleProgress){
     puzzlePlayerColor = parsed.active;
@@ -1448,9 +1491,10 @@ function loadPositionFromFen(fen, options = {}){
   resetSelection();
   closePromotionDialog();
   closePuzzleOverlay();
-  render();
+  const rendered = render();
   updatePuzzleStatus();
-  persistPuzzleState();
+  if (persist && rendered) persistPuzzleState();
+  return rendered;
 }
 
 function boardToFen(b){
@@ -1836,6 +1880,7 @@ function selectSquare(r, c){
 }
 
 function handleSquareTap(r, c){
+  if (puzzleLoading) return;
   if (puzzleMode && puzzleLockedAfterError){
     updatePuzzleFeedback('wrong', 'Возьмите новую задачу, чтобы продолжить.');
     return;
@@ -1889,15 +1934,21 @@ function updateStatus(){
 
 function updatePuzzleStatus(){
   if (!puzzleStatusEl) return;
+  if (puzzleLoading){
+    setPuzzleButtonDisabled(true);
+    puzzleStatusEl.textContent = 'Загрузка задачи...';
+    return;
+  }
   const quota = getQuotaInfo();
+  if (!puzzleData && !quota.state.dayDone && quota.state.started > quota.state.solved){
+    setPuzzleButtonDisabled(false);
+    puzzleStatusEl.textContent = 'Не удалось восстановить задачу. Загрузите её снова.';
+    return;
+  }
   toggleBonusPanel(quota.bonusAvailable);
   if (quota.unlimited){
     setPuzzleButtonDisabled(false);
     stopQuotaTimer();
-    if (puzzleLoading){
-      puzzleStatusEl.textContent = 'Загрузка задачи...';
-      return;
-    }
     if (puzzleMode && puzzleData && !puzzleSolved){
       puzzleStatusEl.textContent = `Ход ${activeColor === 'w' ? 'белых' : 'черных'}\nНайди выигрышное продолжение`;
       return;
@@ -1906,11 +1957,8 @@ function updatePuzzleStatus(){
     return;
   }
 
-  if (puzzleLoading){
-    puzzleStatusEl.textContent = 'Загрузка задачи...';
-    return;
-  }
   if (puzzleMode && puzzleData && !puzzleSolved){
+    setPuzzleButtonDisabled(quota.blocked);
     puzzleStatusEl.textContent = `Ход ${activeColor === 'w' ? 'белых' : 'черных'}\nНайди выигрышное продолжение`;
     return;
   }
@@ -1967,7 +2015,7 @@ function formatPublishTime(ts){
   return date.toLocaleString('ru-RU');
 }
 
-function updatePuzzleInfoDisplay(data){
+function updatePuzzleInfoDisplay(data, preparedSolution = null){
   puzzleData = data;
   puzzleStartFen = data?.fen || null;
   puzzleErrorCount = 0;
@@ -1983,7 +2031,7 @@ function updatePuzzleInfoDisplay(data){
     puzzleImageEl.textContent = data?.image || '';
     puzzleImageEl.href = data?.image || '#';
   }
-  const solution = parseSolutionMovesFromPgn(data?.pgn || '', puzzleStartFen);
+  const solution = preparedSolution || (data ? parseSolutionMovesFromPgn(data.pgn || '', puzzleStartFen) : {moves:[],finalFen:null,error:null});
   puzzleSolutionMoves = solution.moves;
   puzzleSolutionTargetFen = solution.finalFen;
   puzzleMoveIndex = 0;
@@ -2718,6 +2766,7 @@ function cancelPendingAutoOpponentMove(){
 }
 
 function performMove(fromR, fromC, toR, toC, options = {}){
+  if (puzzleLoading) return;
   if (!isMoveAllowed(fromR, fromC, toR, toC)) return;
   const piece = boardState[fromR][fromC];
   const { animate = true } = options;
@@ -2817,6 +2866,10 @@ function createPieceGhostElement(sourceEl){
 
   const ghost = document.createElement('div');
   ghost.className = 'drag-ghost drag-ghost-active';
+  if (sourceEl.classList.contains('piece-symbol')){
+    ghost.classList.add('piece-symbol', sourceEl.classList.contains('white') ? 'white' : 'black');
+    ghost.dataset.pieceSymbol = sourceEl.dataset.pieceSymbol;
+  }
   ghost.style.width = `${rect.width}px`;
   ghost.style.height = `${rect.height}px`;
 
@@ -2943,7 +2996,7 @@ function renderFallbackBoard(){
 }
 
 function render(){
-  if (!boardEl) return;
+  if (!boardEl) return false;
   try {
     ensureRenderableBoardState();
     boardEl.innerHTML = '';
@@ -2988,8 +3041,19 @@ function render(){
         img.alt = '';
         img.decoding = 'async';
         img.loading = 'eager';
-        img.src = isPieceBlack ? (BLACK_SVG[piece] || '') : (WHITE_SVG[piece] || '');
         img.draggable = false; // keep drag handling on container
+        // Show a playable symbol immediately, even while the sprite is loading.
+        p.dataset.pieceSymbol = ({K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'})[piece];
+        p.classList.add('piece-symbol');
+        img.addEventListener('load', () => p.classList.remove('piece-symbol'));
+        img.addEventListener('error', () => {
+          const fallback = PIECE_SETS.classic[isPieceBlack ? 'black' : 'white'][piece];
+          if (img.getAttribute('src') !== fallback){
+            img.src = fallback;
+          }
+        });
+        img.src = isPieceBlack ? (BLACK_SVG[piece] || '') : (WHITE_SVG[piece] || '');
+        if (img.complete && img.naturalWidth) p.classList.remove('piece-symbol');
         p.appendChild(img);
 
         p.draggable = false;
@@ -3034,9 +3098,11 @@ function render(){
   }
     updateStatus();
     updatePuzzleStatus();
+    return true;
   } catch (err) {
     console.warn('Board render failed, drawing fallback board', err);
     renderFallbackBoard();
+    return false;
   }
 }
 
@@ -3069,6 +3135,7 @@ function stopManualDrag(){
 }
 
 function onPointerDownManual(e){
+  if (puzzleLoading) return;
   const pointerType = e.pointerType || 'mouse';
   if (pointerType === 'mouse' && e.button !== 0) return;
 
@@ -3277,102 +3344,85 @@ function onDrop(e){
 }
 
 async function fetchRandomPuzzle(options = {}){
+  if (puzzleLoading) return false;
   const { useBoardLoader = true } = options;
-  const cooldownRemaining = getRandomPuzzleCooldownRemaining();
-  if (cooldownRemaining > 0){
+  if (getRandomPuzzleCooldownRemaining() > 0){
     showRandomPuzzleCooldown();
-    return;
+    return false;
   }
+  const quota = getQuotaInfo();
+  // Older versions could charge for a position that never loaded. A missing
+  // active puzzle can reuse that unfinished slot without another charge.
+  const recovering = !puzzleData && !quota.state.dayDone && quota.state.started > quota.state.solved;
+  if (quota.bonusAvailable){
+    updatePuzzleFeedback('info', 'Нажмите «+2 бонусные задачи», чтобы продолжить.');
+    updatePuzzleStatus();
+    return false;
+  }
+  if (quota.blocked && !recovering){
+    updatePuzzleFeedback('info', `Новая задача будет доступна в 07:00 Мск через ${formatDuration(quota.remainingMs)}.`);
+    updatePuzzleStatus();
+    return false;
+  }
+
+  const previous = buildCurrentPuzzleState();
   const loaderReason = useBoardLoader ? 'puzzle-load' : null;
-  if (loaderReason) showBoardLoader(loaderReason);
+  const blockedKeys = new Set(loadRecentRandomPuzzleKeys());
+  getPuzzleIdentityKeys(previous?.puzzleData).forEach(key => blockedKeys.add(key));
+  const stored = getStoredPuzzleState();
+  getPuzzleIdentityKeys(stored?.puzzleData).forEach(key => blockedKeys.add(key));
+  const assignedPuzzle = quota.unlimited ? null : getAssignedPuzzleForCurrentQuota({skipCurrent:true, excludedKeys:blockedKeys});
+  puzzleLoading = true;
+  let positionChanged = false;
   try {
-    const quota = getQuotaInfo();
-    if (quota.bonusAvailable){
-      updatePuzzleFeedback('info', 'Нажмите «+2 бонусные задачи», чтобы продолжить.');
-      updatePuzzleStatus();
-      ensureQuotaTimer();
-      return;
-    }
-    if (quota.blocked){
-      hydratePuzzleState({ suppressRender: false });
-      const remaining = formatDuration(quota.remainingMs);
-      updatePuzzleFeedback('info', `Новая задача будет доступна в 07:00 Мск через ${remaining}.`);
-      updatePuzzleStatus();
-      ensureQuotaTimer();
-      return;
-    }
-
-    const previousPuzzleData = puzzleData;
-    const previousPuzzleSolved = puzzleSolved;
-    const unlimitedMode = quota.unlimited === true;
-    const assignedPuzzle = unlimitedMode ? null : getAssignedPuzzleForCurrentQuota({ skipCurrent: true });
-
-    closePuzzleOverlay();
-    puzzleMode = false;
-    puzzleSolutionTargetFen = null;
-    puzzleLoading = true;
-    puzzleSolutionMoves = [];
-    puzzleMoveIndex = 0;
-    puzzleSolved = false;
-    puzzleStartFen = null;
-    puzzlePlayerColor = null;
-    puzzleData = null;
-    puzzleLoadedAt = 0;
-    puzzleLockedAfterError = false;
-    puzzleErrorCount = 0;
-    if (puzzleStatusEl) puzzleStatusEl.textContent = 'Загрузка задачи...';
+    updatePuzzleStatus();
     updatePuzzleFeedback('info', 'Загружаем новую задачу...');
-    resetSelection();
-    if (!useBoardLoader){
-      render();
+    if (loaderReason) showBoardLoader(loaderReason);
+    let prepared = null;
+    if (assignedPuzzle && !isDuplicatePuzzle(assignedPuzzle, blockedKeys)){
+      try { prepared = preparePuzzle(assignedPuzzle); } catch (error){ console.warn('Assigned puzzle is invalid', error); }
     }
-    let data = null;
-    const previousKey = previousPuzzleSolved ? getPuzzleKey(previousPuzzleData) : '';
-    const blockedKeys = new Set(unlimitedMode ? loadRecentRandomPuzzleKeys() : []);
-    if (previousKey) blockedKeys.add(previousKey);
-    const currentKey = getPuzzleKey(previousPuzzleData);
-    if (currentKey) blockedKeys.add(currentKey);
-    if (assignedPuzzle){
-      data = assignedPuzzle;
-    } else {
-      data = await fetchChessComRandomPuzzleAvoidingDuplicate(blockedKeys, unlimitedMode ? 12 : 7);
+    if (!prepared) prepared = await fetchChessComRandomPuzzleAvoidingDuplicate(blockedKeys, quota.unlimited ? 12 : 7);
+    const {data, solution} = prepared;
+    if (isDuplicatePuzzle(data, blockedKeys)) throw new Error('Получена повторная задача.');
+    const currentQuota = getQuotaInfo();
+    const reuseSlot = recovering && currentQuota.state.windowStart === quota.state.windowStart && currentQuota.state.started > currentQuota.state.solved;
+    if (currentQuota.blocked && !reuseSlot) throw new Error('Лимит задач исчерпан.');
+
+    positionChanged = true;
+    updatePuzzleInfoDisplay(data, solution);
+    puzzleLoadedAt = Date.now();
+    initialPieceRevealPending = true;
+    if (!loadPositionFromFen(data.fen, {persist:false})) throw new Error('Не удалось отобразить позицию.');
+    const expectedPieces = boardState.flat().filter(Boolean).length;
+    if (!expectedPieces || boardEl.querySelectorAll('.piece').length !== expectedPieces){
+      throw new Error('Фигуры не отобразились.');
     }
-    puzzleLoading = false;
-    const nextKey = getPuzzleKey(data);
-    if (unlimitedMode && nextKey){
-      rememberRandomPuzzleKey(nextKey);
-    }
-    if (previousKey && nextKey && previousKey === nextKey){
-      // Fallback: even if Chess.com repeats after retries, don't block +2 flow.
-      updatePuzzleFeedback('info', 'Chess.com снова вернул ту же задачу. Открываем повтор, чтобы не блокировать лимит +2.');
-    }
-    updatePuzzleInfoDisplay(data);
-    if (data?.fen) {
-      if (!recordPuzzleStart()){
-        updatePuzzleFeedback('info', 'Лимит задач исчерпан, попробуйте позже.');
-        updatePuzzleStatus();
-        return;
+    if (!reuseSlot && !recordPuzzleStart()) throw new Error('Лимит задач исчерпан.');
+    getPuzzleIdentityKeys(data).forEach(rememberRandomPuzzleKey);
+    persistMoveHistory();
+    persistPuzzleState();
+    trackMiniAppEvent('puzzle_started', {
+      title: data.title || '', url: data.url || '', publish_time: data.publish_time || null
+    });
+    // Saving analytics is independent from whether the puzzle was displayed.
+    saveCloudStateNow().catch(error => console.warn('Puzzle state sync failed', error));
+    return true;
+  } catch (error){
+    console.warn('Puzzle load error', error);
+    if (positionChanged){
+      if (!previous || !restorePuzzleState(previous, {persist:false})){
+        updatePuzzleInfoDisplay(null);
+        puzzleMode = false;
+        puzzleLoadedAt = 0;
+        loadPositionFromFen(START_FEN, {persist:false});
       }
-      puzzleLoadedAt = Date.now();
-      initialPieceRevealPending = true;
-      loadPositionFromFen(data.fen);
-      trackMiniAppEvent('puzzle_started', {
-        title: data?.title || '',
-        url: data?.url || '',
-        publish_time: data?.publish_time || null
-      });
-      await saveCloudStateNow();
-    } else {
-      puzzleMode = false;
-      updatePuzzleStatus();
     }
-  } catch (err) {
-    console.error('Puzzle load error', err);
-    if (puzzleStatusEl) puzzleStatusEl.textContent = 'Не удалось загрузить задачу.';
-    updatePuzzleFeedback('error', 'Не удалось загрузить задачу. Попробуйте снова.');
+    updatePuzzleFeedback('error', `${error.message || 'Не удалось загрузить задачу.'} Попытка не списана. Попробуйте снова.`);
+    return false;
+  } finally {
     puzzleLoading = false;
     updatePuzzleStatus();
-  } finally {
     if (loaderReason) hideBoardLoader(loaderReason);
   }
 }
@@ -3423,66 +3473,63 @@ function closeSettingsPage(){
   document.body.classList.remove('no-scroll');
 }
 
-function hydratePuzzleState(options = {}){
-  const { suppressRender = false, useBoardLoader = false } = options;
-  const loaderReason = useBoardLoader ? 'puzzle-hydrate' : null;
-  if (loaderReason) showBoardLoader(loaderReason);
-  try{
-    const saved = getStoredPuzzleState();
-    if (!saved?.puzzleData || !saved?.boardFen) return false;
-
-    updatePuzzleInfoDisplay(saved.puzzleData);
+function restorePuzzleState(saved, options = {}){
+  const {suppressRender = false, persist = true} = options;
+  if (!isValidStoredPuzzleState(saved)) return false;
+  try {
+    const savedMoves = saved.puzzleSolutionMoves;
+    const prepared = Array.isArray(savedMoves) && savedMoves.length && savedMoves.every(move => typeof move === 'string' && parseMoveKey(move))
+      ? {solution:{moves:savedMoves, finalFen:saved.puzzleSolutionTargetFen || null, error:null}}
+      : preparePuzzle(saved.puzzleData);
     const parsed = parseFenState(saved.boardFen);
+    updatePuzzleInfoDisplay(saved.puzzleData, prepared.solution);
     boardState = parsed.board;
     activeColor = parsed.active;
     castlingRights = parsed.castling;
-    enPassantTarget = parsed.enPassant || '-';
+    enPassantTarget = parsed.enPassant;
     historyStartFen = saved.historyStartFen || saved.boardFen;
     moveHistory = Array.isArray(saved.moveHistory) ? saved.moveHistory : [];
-    persistMoveHistory();
-    const savedSolutionMoves = Array.isArray(saved.puzzleSolutionMoves) && saved.puzzleSolutionMoves.length
-      ? saved.puzzleSolutionMoves
-      : [];
-    if (savedSolutionMoves.length){
-      puzzleSolutionMoves = savedSolutionMoves;
-    } else {
-      const fallbackParsed = parseSolutionMovesFromPgn(
-        saved?.puzzleData?.pgn || '',
-        saved?.puzzleStartFen || saved?.boardFen || null
-      );
-      if (Array.isArray(fallbackParsed?.moves) && fallbackParsed.moves.length){
-        puzzleSolutionMoves = fallbackParsed.moves;
-        if (!saved.puzzleSolutionTargetFen && fallbackParsed.finalFen){
-          saved.puzzleSolutionTargetFen = fallbackParsed.finalFen;
-        }
-      }
-    }
-    puzzleMoveIndex = Number.isInteger(saved.puzzleMoveIndex) ? saved.puzzleMoveIndex : 0;
+    puzzleMoveIndex = Number.isInteger(saved.puzzleMoveIndex) ? Math.min(saved.puzzleMoveIndex, puzzleSolutionMoves.length) : 0;
     puzzleSolved = !!saved.puzzleSolved;
-    puzzleMode = !!saved.puzzleMode && puzzleSolutionMoves.length > 0;
-    puzzleStartFen = saved.puzzleStartFen || puzzleStartFen;
-    puzzlePlayerColor = saved.puzzlePlayerColor || parsed.active;
+    puzzleMode = true;
+    puzzleStartFen = saved.puzzleStartFen || saved.puzzleData.fen;
+    puzzlePlayerColor = saved.puzzlePlayerColor || parseFenState(puzzleStartFen).active;
     updateBoardOrientationForPlayer();
-    puzzleSolutionTargetFen = saved.puzzleSolutionTargetFen || puzzleSolutionTargetFen;
+    puzzleSolutionTargetFen = saved.puzzleSolutionTargetFen || prepared.solution.finalFen;
     puzzleLoadedAt = Number(saved.puzzleLoadedAt) || 0;
-    puzzleLoading = false;
-    puzzleLockedAfterError = false;
+    puzzleLockedAfterError = !!saved.puzzleLockedAfterError;
     puzzleErrorCount = Number.isInteger(saved.puzzleErrorCount) ? saved.puzzleErrorCount : 0;
     weeklyPuzzleSet = normalizeWeeklyPuzzleSet(saved.weeklyPuzzleSet);
     promotionState = null;
     resetSelection();
     closePromotionDialog();
     closePuzzleOverlay();
-    if (!suppressRender){
-      render();
-      updatePuzzleStatus();
-      ensureSolvedFeedbackVisible();
+    // Always verify that the position can actually be rendered before saving it.
+    if (!render()) throw new Error('Не удалось отобразить сохранённую задачу.');
+    if (!suppressRender) ensureSolvedFeedbackVisible();
+    if (persist){
+      persistMoveHistory();
+      persistPuzzleState();
     }
-    persistPuzzleState();
     return true;
-  } catch (err){
-    console.warn('Не удалось восстановить задачу', err);
+  } catch (error){
+    console.warn('Не удалось восстановить задачу', error);
+    if (puzzleData === saved.puzzleData){
+      updatePuzzleInfoDisplay(null);
+      puzzleMode = false;
+      puzzleLoadedAt = 0;
+      loadPositionFromFen(START_FEN, {persist:false});
+    }
     return false;
+  }
+}
+
+function hydratePuzzleState(options = {}){
+  if (puzzleLoading) return false;
+  const loaderReason = options.useBoardLoader ? 'puzzle-hydrate' : null;
+  if (loaderReason) showBoardLoader(loaderReason);
+  try {
+    return restorePuzzleState(getStoredPuzzleState(), options);
   } finally {
     if (loaderReason) hideBoardLoader(loaderReason);
   }
@@ -3634,7 +3681,7 @@ async function bootstrapApp(){
     const hasTelegramProfile = Boolean(getTelegramInitData());
     const openData = await waitForPromise(analyticsOpenPromise, hasTelegramProfile ? 6000 : 1800);
     const cloudPuzzle = getCloudPuzzleFromState(openData?.app_state);
-    const hasCloudPuzzle = Boolean(cloudPuzzle?.puzzleData && cloudPuzzle?.boardFen);
+    const hasCloudPuzzle = isValidStoredPuzzleState(cloudPuzzle);
 
     if (hasTelegramProfile && openData){
       if (hasCloudPuzzle && isPuzzleStateFreshForCurrentDay(cloudPuzzle)){
@@ -3646,10 +3693,6 @@ async function bootstrapApp(){
           return;
         }
       }
-      resetMoveHistory(boardToFen(boardState));
-      await fetchRandomPuzzle({ useBoardLoader: true });
-      await saveCloudStateNow();
-      return;
     }
 
     const storedPuzzle = getStoredPuzzleState();
@@ -3663,7 +3706,12 @@ async function bootstrapApp(){
       return;
     }
 
-    resetMoveHistory(boardToFen(boardState));
+    if (puzzleData){
+      updatePuzzleInfoDisplay(null);
+      puzzleMode = false;
+      puzzleLoadedAt = 0;
+    }
+
     await fetchRandomPuzzle({ useBoardLoader: true });
   } catch (err) {
     console.warn('App bootstrap failed', err);

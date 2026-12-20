@@ -9,11 +9,11 @@ const TournamentRatings = require('../assets/tournament-ratings.js');
 const ChessSwiss = require('../assets/tournament-swiss.js');
 const root = path.resolve(__dirname, '..');
 
-function readPage(file){
+function readPage(file, search = ''){
   const nodes = new Map();
-  function node(){ return {innerHTML:'',textContent:'',children:[],classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},appendChild(child){this.children.push(child);},replaceChildren(){this.children=[];}}; }
+  function node(){ return {innerHTML:'',textContent:'',children:[],classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},appendChild(child){this.children.push(child);},replaceChildren(){this.children=[];},showModal(){this.open=true;},close(){this.open=false;}}; }
   const document = {getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node,querySelectorAll(){return [];},addEventListener(){},body:node()};
-  const context = vm.createContext({document,window:{},ChessSwiss,TournamentElo,TournamentRatings});
+  const context = vm.createContext({document,window:{location:{search}},URLSearchParams,ChessSwiss,TournamentElo,TournamentRatings});
   const html = fs.readFileSync(path.join(root,file),'utf8');
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1]).join('\n');
   vm.runInContext(script,context);
@@ -61,9 +61,23 @@ test('leaderboard navigation renders all three independently sorted groups', () 
     const names = new Set(players.map(player=>player.name));
     assert.equal(names.size,players.length);
     for (let i=0;i<rows.length;i++){
-      assert.equal(rows[i].children[1].textContent,players[i].name);
+      assert.equal(rows[i].children[1].children[0].textContent,players[i].name);
       assert.equal(rows[i].children[2].textContent,players[i].rating);
       if(i)assert.ok(players[i-1].rating >= players[i].rating);
     }
   }
+});
+
+test('player history includes tournaments in different groups and opens the correct tournament profile', () => {
+  const {context,nodes} = readPage('tournament-leaders.html');
+  vm.runInContext("showHistory('Михаил Акопян')",context);
+  const links = nodes.get('historyList').children;
+  assert.ok(links.some(link=>link.href.includes('category=amateurs')));
+  assert.ok(links.some(link=>link.href.includes('category=kids')));
+  assert.equal(nodes.get('historyDialog').open,true);
+  const link = links.find(link=>link.href.includes('2026-12-05'));
+  const [file,search] = link.href.split('?');
+  const detail = readPage(file,'?'+search);
+  assert.equal(detail.nodes.get('profileName').textContent,'Михаил Акопян');
+  assert.equal(vm.runInContext('activeCategory',detail.context),'amateurs');
 });
