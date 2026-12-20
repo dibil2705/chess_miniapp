@@ -1180,6 +1180,2894 @@
         "tournaments": 2
       }
     ]
+  },
+  "histories": {
+    "Гришин Лев": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Гришин Лев",
+        "place": "1",
+        "points": "5",
+        "rating": 1579,
+        "delta": 79
+      }
+    ],
+    "Максим Козлов": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Максим Козлов",
+        "place": "5",
+        "points": "5",
+        "rating": 1622,
+        "delta": 21
+      },
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Максим Козлов",
+        "place": "5",
+        "points": "4",
+        "rating": 1601,
+        "delta": 30
+      },
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Максим Козлов",
+        "place": "5",
+        "points": "4",
+        "rating": 1571,
+        "delta": 23
+      },
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Козлов Максим",
+        "place": "2",
+        "points": null,
+        "rating": null,
+        "delta": null
+      },
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Козлов Максим",
+        "place": "2",
+        "points": "4",
+        "rating": 1548,
+        "delta": 48
+      }
+    ],
+    "Алекс Катамадзе": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Алекс Катамадзе",
+        "place": "13",
+        "points": "4",
+        "rating": 1595,
+        "delta": -8
+      },
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Катамадзе Алекс",
+        "place": "6",
+        "points": "3.5",
+        "rating": 1603,
+        "delta": 4
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Алекс Катамадзе",
+        "place": "1",
+        "points": "5",
+        "rating": 1599,
+        "delta": 51
+      },
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Катамадзе Алекс",
+        "place": "3",
+        "points": null,
+        "rating": null,
+        "delta": null
+      },
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Алекс Катамадзе",
+        "place": "3",
+        "points": "4",
+        "rating": 1548,
+        "delta": 48
+      }
+    ],
+    "Радион Чикмарев": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Радион Чикмарев",
+        "place": "4",
+        "points": "4",
+        "rating": 1546,
+        "delta": 46
+      }
+    ],
+    "Игорь Анфриков": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Игорь Анфриков",
+        "place": "5",
+        "points": "4",
+        "rating": 1533,
+        "delta": 33
+      }
+    ],
+    "Давид Гезалян": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Давид Гезалян",
+        "place": "8",
+        "points": "5",
+        "rating": 1667,
+        "delta": 7
+      },
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Гезалян Даид",
+        "place": "4",
+        "points": "4",
+        "rating": 1660,
+        "delta": 7
+      },
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Гезолян Давид",
+        "place": "1",
+        "points": "6",
+        "rating": 1653,
+        "delta": 77
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Гезолян Давид",
+        "place": "2",
+        "points": "5",
+        "rating": 1576,
+        "delta": 60
+      },
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Давид Гезалян",
+        "place": "6",
+        "points": "3",
+        "rating": 1516,
+        "delta": 16
+      }
+    ],
+    "Михаил Акопян": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Михаил Акопян",
+        "place": "14",
+        "points": "2.5",
+        "rating": 1476,
+        "delta": -24
+      },
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Михаил Акопян",
+        "place": "1",
+        "points": "4.5",
+        "rating": 1622,
+        "delta": 43
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Акопян Михаил",
+        "place": "3",
+        "points": "5",
+        "rating": 1579,
+        "delta": 63
+      },
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Михаил Акопян",
+        "place": "7",
+        "points": "3",
+        "rating": 1516,
+        "delta": 16
+      }
+    ],
+    "Невзоров Ярослав": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Невзоров Ярослав",
+        "place": "8",
+        "points": "3",
+        "rating": 1515,
+        "delta": 15
+      }
+    ],
+    "Осипов Виктор": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Осипов Виктор",
+        "place": "15",
+        "points": "2",
+        "rating": 1481,
+        "delta": -35
+      },
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Виктор Осипов",
+        "place": "4",
+        "points": null,
+        "rating": null,
+        "delta": null
+      },
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Осипов Виктор",
+        "place": "9",
+        "points": "3",
+        "rating": 1516,
+        "delta": 16
+      }
+    ],
+    "Руслан Постников": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Руслан Постников",
+        "place": "10",
+        "points": "3",
+        "rating": 1516,
+        "delta": 16
+      }
+    ],
+    "Артем Масенко": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Артем Масенко",
+        "place": "11",
+        "points": "3",
+        "rating": 1516,
+        "delta": 16
+      }
+    ],
+    "Олег Анфриков": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Олег Анфриков",
+        "place": "12",
+        "points": "2",
+        "rating": 1483,
+        "delta": -17
+      }
+    ],
+    "Арестакисян Георгий": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Арестакисян Георгий",
+        "place": "13",
+        "points": "2",
+        "rating": 1485,
+        "delta": -15
+      }
+    ],
+    "Тигран Гезолян": [
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Тигран Гезолян",
+        "place": "12",
+        "points": "2",
+        "rating": 1447,
+        "delta": -38
+      },
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Гезолян Тигран",
+        "place": "14",
+        "points": "3",
+        "rating": 1485,
+        "delta": -4
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Гезолян Тигран",
+        "place": "10",
+        "points": "3",
+        "rating": 1489,
+        "delta": 5
+      },
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Тигран Гезалян",
+        "place": "14",
+        "points": "2",
+        "rating": 1484,
+        "delta": -16
+      }
+    ],
+    "Ананиди Трианофил": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ананиди Трианофил",
+        "place": "25",
+        "points": "3",
+        "rating": 1487,
+        "delta": -22
+      },
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ананиади Триандафил",
+        "place": "10",
+        "points": "3",
+        "rating": 1509,
+        "delta": 5
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ананядий Триандофил",
+        "place": "9",
+        "points": "3.5",
+        "rating": 1504,
+        "delta": 21
+      },
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Триандофил",
+        "place": "15",
+        "points": "2",
+        "rating": 1483,
+        "delta": -17
+      }
+    ],
+    "Саша Белоусов": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Саша Белоусов",
+        "place": "16",
+        "points": "2",
+        "rating": 1469,
+        "delta": -31
+      }
+    ],
+    "Лев Чулкин": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Лев Чулкин",
+        "place": "17",
+        "points": "2",
+        "rating": 1483,
+        "delta": -17
+      }
+    ],
+    "Коля Белоусов": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Коля Белоусов",
+        "place": "18",
+        "points": "2",
+        "rating": 1484,
+        "delta": -16
+      }
+    ],
+    "Эльнар Шарипов": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Шарипов Эльнар",
+        "place": "13",
+        "points": "3",
+        "rating": 1476,
+        "delta": 6
+      },
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Шарипов Эльнар",
+        "place": "9",
+        "points": null,
+        "rating": null,
+        "delta": null
+      },
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Эльнар Шарипов",
+        "place": "19",
+        "points": "2",
+        "rating": 1470,
+        "delta": -30
+      }
+    ],
+    "Михаил Катамадзе": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Михаил Катамадзе",
+        "place": "20",
+        "points": "1.5",
+        "rating": 1452,
+        "delta": -48
+      }
+    ],
+    "Владимир Катамадзе": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Владимир Катамадзе",
+        "place": "21",
+        "points": "1.5",
+        "rating": 1451,
+        "delta": -49
+      }
+    ],
+    "Ваня Комогорцев": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ваня Комогорцев",
+        "place": "22–23",
+        "points": "1",
+        "rating": 1453,
+        "delta": -47
+      }
+    ],
+    "Смирнова Оливия": [
+      {
+        "date": "2026-05-10",
+        "group": "kids",
+        "category": "kids",
+        "name": "Смирнова Оливия",
+        "place": "22–23",
+        "points": "1",
+        "rating": 1451,
+        "delta": -49
+      }
+    ],
+    "Дядя Саша": [
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Дядя Саша",
+        "place": "1",
+        "points": "4",
+        "rating": 1546,
+        "delta": 46
+      }
+    ],
+    "Свиридов Павел": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Свиридов Павел",
+        "place": "5",
+        "points": "4.5",
+        "rating": 1589,
+        "delta": 27
+      },
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Свиридов Павел",
+        "place": "6",
+        "points": "4",
+        "rating": 1562,
+        "delta": 15
+      },
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Свиридов Павел",
+        "place": "8",
+        "points": "3",
+        "rating": 1547,
+        "delta": -5
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Свиридов Павел",
+        "place": "7",
+        "points": "4",
+        "rating": 1552,
+        "delta": 3
+      },
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Свиридов Павел",
+        "place": "2",
+        "points": "4",
+        "rating": 1549,
+        "delta": 49
+      }
+    ],
+    "Хмарин Алексей": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Алексей",
+        "place": "4",
+        "points": "4.5",
+        "rating": 1626,
+        "delta": 7
+      },
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Алексей",
+        "place": "4",
+        "points": "4",
+        "rating": 1619,
+        "delta": 9
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Алексей",
+        "place": "2",
+        "points": "4.5",
+        "rating": 1610,
+        "delta": 28
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Алексей",
+        "place": "3",
+        "points": "5",
+        "rating": 1582,
+        "delta": 38
+      },
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Алексей",
+        "place": "3",
+        "points": "4",
+        "rating": 1544,
+        "delta": 44
+      }
+    ],
+    "Шамшур Светлана": [
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Шамшур Светлана",
+        "place": "15",
+        "points": "2.5",
+        "rating": 1475,
+        "delta": -37
+      },
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Шамшур Светлана",
+        "place": "4",
+        "points": "3",
+        "rating": 1512,
+        "delta": 12
+      }
+    ],
+    "Хмарин Андрей": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Андрей",
+        "place": "12",
+        "points": "3.5",
+        "rating": 1535,
+        "delta": -11
+      },
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Андрей",
+        "place": "5",
+        "points": "4",
+        "rating": 1546,
+        "delta": 20
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Андрей Викторович",
+        "place": "5",
+        "points": "4",
+        "rating": 1526,
+        "delta": 25
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Андрей",
+        "place": "10",
+        "points": "3",
+        "rating": 1501,
+        "delta": -16
+      },
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Хмарин Андрей",
+        "place": "5",
+        "points": "3",
+        "rating": 1517,
+        "delta": 17
+      }
+    ],
+    "Ельцов Дмитрий": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Ельцов Дмитрий",
+        "place": "16",
+        "points": "2",
+        "rating": 1459,
+        "delta": -28
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Ельцов Дмитрий",
+        "place": "11",
+        "points": "3",
+        "rating": 1487,
+        "delta": -14
+      },
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Ельцов Дмитрий",
+        "place": "6",
+        "points": "3",
+        "rating": 1501,
+        "delta": 1
+      }
+    ],
+    "Тимур Ивановский": [
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Тимур Ивановский",
+        "place": "7",
+        "points": "2",
+        "rating": 1485,
+        "delta": -15
+      }
+    ],
+    "Стецкий Влад": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Стецкий Влад",
+        "place": "10",
+        "points": "4",
+        "rating": 1501,
+        "delta": 22
+      },
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Стецкий Влад",
+        "place": "12",
+        "points": "3",
+        "rating": 1479,
+        "delta": 8
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Стецкий Влад",
+        "place": "12",
+        "points": "3",
+        "rating": 1471,
+        "delta": -13
+      },
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Стецкий Влад",
+        "place": "8",
+        "points": "2",
+        "rating": 1484,
+        "delta": -16
+      }
+    ],
+    "Адам": [
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Адам",
+        "place": "9",
+        "points": "0.5",
+        "rating": 1438,
+        "delta": -62
+      }
+    ],
+    "Алексей Волгин": [
+      {
+        "date": "2026-05-10",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Алексей Волгин",
+        "place": "10",
+        "points": "0.5",
+        "rating": 1439,
+        "delta": -61
+      }
+    ],
+    "Михаил Сорокин": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Михаил Сорокин",
+        "place": "2",
+        "points": "5",
+        "rating": 1760,
+        "delta": 9
+      },
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Михаил Сорокин",
+        "place": "1",
+        "points": "7",
+        "rating": 1751,
+        "delta": 68
+      },
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Сорокин Михаил",
+        "place": "1",
+        "points": "5.5",
+        "rating": 1683,
+        "delta": 53
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Михаил Сорокин",
+        "place": "1",
+        "points": "5",
+        "rating": 1630,
+        "delta": 50
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Сорокин Михаил",
+        "place": "1",
+        "points": "6",
+        "rating": 1580,
+        "delta": 80
+      }
+    ],
+    "Владислав Иванов": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Владислав Иванов",
+        "place": "3",
+        "points": "5",
+        "rating": 1606,
+        "delta": 42
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Владислав Иванов",
+        "place": "2",
+        "points": "5.5",
+        "rating": 1564,
+        "delta": 64
+      }
+    ],
+    "Михайлова Екатерина": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Михайлова Екатерина",
+        "place": "9",
+        "points": "4",
+        "rating": 1594,
+        "delta": -4
+      },
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Михайлова Екатерина",
+        "place": "3",
+        "points": "4.5",
+        "rating": 1598,
+        "delta": 50
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Екатерина Михайлова",
+        "place": "4",
+        "points": "5",
+        "rating": 1548,
+        "delta": 48
+      }
+    ],
+    "Одарахим Алиев": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Одарахим Алиев",
+        "place": "2",
+        "points": "5",
+        "rating": 1630,
+        "delta": 56
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Одарахим Алиев",
+        "place": "3",
+        "points": "4",
+        "rating": 1574,
+        "delta": 25
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Одарахим Алиев",
+        "place": "5",
+        "points": "5",
+        "rating": 1549,
+        "delta": 49
+      }
+    ],
+    "Демченко Сергей": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Демченко Сергей",
+        "place": "11",
+        "points": "3",
+        "rating": 1557,
+        "delta": -7
+      },
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Демченко Сергей",
+        "place": "7",
+        "points": "4",
+        "rating": 1564,
+        "delta": 4
+      },
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Демченко Сергей",
+        "place": "7",
+        "points": "4",
+        "rating": 1560,
+        "delta": 26
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Демченко Сергей",
+        "place": "6",
+        "points": "3.5",
+        "rating": 1534,
+        "delta": 17
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Демченко Сергей",
+        "place": "6",
+        "points": "4",
+        "rating": 1517,
+        "delta": 17
+      }
+    ],
+    "Колташов Вячеслав": [
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Колташов Вячеслав",
+        "place": "8",
+        "points": "4",
+        "rating": 1531,
+        "delta": 31
+      }
+    ],
+    "Кирпичев Андрей": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Кирпичев Андрей",
+        "place": "6",
+        "points": "4",
+        "rating": 1540,
+        "delta": 36
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Кирпичев Андрей",
+        "place": "8",
+        "points": "3",
+        "rating": 1504,
+        "delta": 2
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Кирпичев Андрей",
+        "place": "9",
+        "points": "3.5",
+        "rating": 1502,
+        "delta": 2
+      }
+    ],
+    "Матвеев Ярослав": [
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Матвеев Ярослав",
+        "place": "13",
+        "points": "3",
+        "rating": 1486,
+        "delta": -14
+      }
+    ],
+    "Добровольский Всеволод": [
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Добровольский Всеволод",
+        "place": "14",
+        "points": "3",
+        "rating": 1489,
+        "delta": -11
+      }
+    ],
+    "Алексей Ковалев": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Алексей Ковалев",
+        "place": "12",
+        "points": "3",
+        "rating": 1499,
+        "delta": -1
+      },
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Алексей Ковалев",
+        "place": "13",
+        "points": "3",
+        "rating": 1414,
+        "delta": 19
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Ковалев Алексей",
+        "place": "11",
+        "points": "1",
+        "rating": 1395,
+        "delta": -47
+      },
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Алексей Ковалев",
+        "place": "16",
+        "points": "2",
+        "rating": 1442,
+        "delta": -58
+      }
+    ],
+    "Савченко Рамин": [
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Савченко Рамин",
+        "place": "17",
+        "points": "1.5",
+        "rating": 1438,
+        "delta": -62
+      }
+    ],
+    "Белкин Александр": [
+      {
+        "date": "2026-06-07",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Белкин Александр",
+        "place": "18",
+        "points": "0",
+        "rating": 1394,
+        "delta": -106
+      }
+    ],
+    "Ишаева Виолета": [
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ишаева Виолета",
+        "place": "1",
+        "points": null,
+        "rating": null,
+        "delta": null
+      }
+    ],
+    "Горбовский Артур": [
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Горбовский Артур",
+        "place": "5",
+        "points": null,
+        "rating": null,
+        "delta": null
+      }
+    ],
+    "Кирпичева Дея": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Кирпичева Дея",
+        "place": "10",
+        "points": "3",
+        "rating": 1501,
+        "delta": -1
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Дея Кирпичева",
+        "place": "11",
+        "points": "3",
+        "rating": 1502,
+        "delta": 2
+      },
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Кирпичева Дея",
+        "place": "6",
+        "points": null,
+        "rating": null,
+        "delta": null
+      }
+    ],
+    "Моталыгин Мирон": [
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Моталыгин Мирон",
+        "place": "7",
+        "points": null,
+        "rating": null,
+        "delta": null
+      }
+    ],
+    "Михайлова Мария": [
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Михайлова Мария",
+        "place": "2",
+        "points": "4.5",
+        "rating": 1600,
+        "delta": 38
+      },
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Михайлова Мария",
+        "place": "2",
+        "points": "5",
+        "rating": 1562,
+        "delta": 62
+      },
+      {
+        "date": "2026-06-07",
+        "group": "kids",
+        "category": "kids",
+        "name": "Михайлова Мария",
+        "place": "8",
+        "points": null,
+        "rating": null,
+        "delta": null
+      }
+    ],
+    "Гарах Илья": [
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Гарах Илья",
+        "place": "4",
+        "points": "4",
+        "rating": 1539,
+        "delta": 39
+      }
+    ],
+    "Семин-Мигулев Кирилл": [
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Семин-Мигулев Кирилл",
+        "place": "7",
+        "points": "3",
+        "rating": 1487,
+        "delta": -13
+      }
+    ],
+    "Каратай Дарья": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Каратай Дарья",
+        "place": "9",
+        "points": "3",
+        "rating": 1495,
+        "delta": 13
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Каратай Дарья",
+        "place": "9",
+        "points": "3",
+        "rating": 1482,
+        "delta": -18
+      }
+    ],
+    "Дигилевич Радомир": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Дигилевич Радомир",
+        "place": "3",
+        "points": "5",
+        "rating": 1562,
+        "delta": 62
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Радомир Дигилевич",
+        "place": "10",
+        "points": "3",
+        "rating": 1495,
+        "delta": -5
+      }
+    ],
+    "Бережной Александр": [
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Бережной Александр",
+        "place": "12",
+        "points": "1",
+        "rating": 1487,
+        "delta": -13
+      }
+    ],
+    "Нестерова Екатерина": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Нестерова Екатерина",
+        "place": "10",
+        "points": "3",
+        "rating": 1499,
+        "delta": -1
+      },
+      {
+        "date": "2026-07-26",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Катерина Нестерова",
+        "place": "13",
+        "points": "0",
+        "rating": 1409,
+        "delta": -91
+      }
+    ],
+    "Попов Александр": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Попов Александр",
+        "place": "4",
+        "points": "5",
+        "rating": 1564,
+        "delta": 64
+      }
+    ],
+    "Лев Зайцев": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Лев Зайцев",
+        "place": "5",
+        "points": "4",
+        "rating": 1531,
+        "delta": 31
+      }
+    ],
+    "Белакин Влад": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Белакин Влад",
+        "place": "6",
+        "points": "4",
+        "rating": 1533,
+        "delta": 33
+      }
+    ],
+    "Левицкий Александр": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Левицкий Александр",
+        "place": "7",
+        "points": "4",
+        "rating": 1533,
+        "delta": 33
+      }
+    ],
+    "Сираев Давид": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Сираев Давид",
+        "place": "38",
+        "points": "2",
+        "rating": 1450,
+        "delta": -69
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Сираев Давид",
+        "place": "8",
+        "points": "4",
+        "rating": 1519,
+        "delta": 19
+      }
+    ],
+    "Аркадий Зайцев": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Аркадий Зайцев",
+        "place": "12",
+        "points": "3",
+        "rating": 1499,
+        "delta": -1
+      }
+    ],
+    "Сергей Бережной": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Сергей Бережной",
+        "place": "13",
+        "points": "3",
+        "rating": 1497,
+        "delta": -3
+      }
+    ],
+    "Айк Гезалян": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Айк Гезалян",
+        "place": "11",
+        "points": "3",
+        "rating": 1497,
+        "delta": -2
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Гезолян Айк",
+        "place": "14",
+        "points": "3",
+        "rating": 1499,
+        "delta": -1
+      }
+    ],
+    "Суханов Вильям": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Суханов Вильям",
+        "place": "15",
+        "points": "3",
+        "rating": 1498,
+        "delta": -2
+      }
+    ],
+    "Хмарин Михаил": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Хмарин Михаил",
+        "place": "7",
+        "points": "3.5",
+        "rating": 1503,
+        "delta": 19
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Михаил Хмарин",
+        "place": "16",
+        "points": "2.5",
+        "rating": 1484,
+        "delta": -16
+      }
+    ],
+    "Вертиков Марат": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Вертиков Марат",
+        "place": "17",
+        "points": "2",
+        "rating": 1467,
+        "delta": -33
+      }
+    ],
+    "Тео Вагонян": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Тео Вагонян",
+        "place": "30",
+        "points": "3",
+        "rating": 1455,
+        "delta": 0
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Тео Агонян",
+        "place": "18",
+        "points": "2",
+        "rating": 1455,
+        "delta": -45
+      }
+    ],
+    "Ярослав Бережной": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ярослав Бережной",
+        "place": "19",
+        "points": "2",
+        "rating": 1455,
+        "delta": -45
+      }
+    ],
+    "Ханас Владимир": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ханас Владимир",
+        "place": "20",
+        "points": "0",
+        "rating": 1366,
+        "delta": -85
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ханас Владимир",
+        "place": "20",
+        "points": "2",
+        "rating": 1451,
+        "delta": -49
+      }
+    ],
+    "Коноплев Макар": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Коноплев Макар",
+        "place": "21",
+        "points": "2",
+        "rating": 1467,
+        "delta": -33
+      }
+    ],
+    "Петя Костюк": [
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Петя Костюк",
+        "place": "22",
+        "points": "1",
+        "rating": 1424,
+        "delta": -76
+      }
+    ],
+    "Матвей Панков": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Матвей Панков",
+        "place": "28",
+        "points": "3",
+        "rating": 1392,
+        "delta": 17
+      },
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Матвей Панков",
+        "place": "19",
+        "points": "1",
+        "rating": 1375,
+        "delta": -46
+      },
+      {
+        "date": "2026-07-26",
+        "group": "kids",
+        "category": "kids",
+        "name": "Панков Матвей",
+        "place": "23",
+        "points": "1",
+        "rating": 1421,
+        "delta": -79
+      }
+    ],
+    "Казаков Григорий": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Казаков Григорий",
+        "place": "10",
+        "points": "3",
+        "rating": 1505,
+        "delta": 5
+      }
+    ],
+    "Поздняков Андрей": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Поздняков Андрей",
+        "place": "11",
+        "points": "3",
+        "rating": 1487,
+        "delta": -13
+      }
+    ],
+    "Бондаренко Никита": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Бондаренко Никита",
+        "place": "13",
+        "points": "2",
+        "rating": 1458,
+        "delta": -42
+      }
+    ],
+    "Новожилов Вадим": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Новожилов Вадим",
+        "place": "11",
+        "points": "3",
+        "rating": 1499,
+        "delta": -1
+      },
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Новожилов Вадим",
+        "place": "14",
+        "points": "2",
+        "rating": 1464,
+        "delta": -36
+      }
+    ],
+    "Новосельцев Никита": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Новосельцев Никита",
+        "place": "15",
+        "points": "2",
+        "rating": 1467,
+        "delta": -33
+      }
+    ],
+    "Поздняков Ярослав": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Поздняков Ярослав",
+        "place": "16",
+        "points": "1",
+        "rating": 1423,
+        "delta": -77
+      }
+    ],
+    "Орехова Наталья": [
+      {
+        "date": "2026-08-30",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Орехова Наталья",
+        "place": "17",
+        "points": "1",
+        "rating": 1429,
+        "delta": -71
+      }
+    ],
+    "Виноградов Платон": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Виноградов Платон",
+        "place": "14",
+        "points": "4",
+        "rating": 1553,
+        "delta": 5
+      },
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Виноградов Платон",
+        "place": "7",
+        "points": "3",
+        "rating": 1548,
+        "delta": 1
+      },
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Виноградов Платон",
+        "place": "3",
+        "points": "4.5",
+        "rating": 1547,
+        "delta": 47
+      }
+    ],
+    "Егор Зигануров": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Егор Зигануров",
+        "place": "4",
+        "points": "4.5",
+        "rating": 1552,
+        "delta": 52
+      }
+    ],
+    "Кисс Рада": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Кисс Рада",
+        "place": "6",
+        "points": "3.5",
+        "rating": 1519,
+        "delta": 19
+      }
+    ],
+    "Никита Залеский": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Никита Залеский",
+        "place": "8",
+        "points": "3",
+        "rating": 1504,
+        "delta": 4
+      }
+    ],
+    "Уткин Артемий": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Уткин Артемий",
+        "place": "9",
+        "points": "3",
+        "rating": 1498,
+        "delta": -2
+      }
+    ],
+    "Григорьев Максим": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Григорьев Максим",
+        "place": "12",
+        "points": "3",
+        "rating": 1498,
+        "delta": -2
+      }
+    ],
+    "Михаил Леонтьев": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Михаил Леонтьев",
+        "place": "16",
+        "points": "2",
+        "rating": 1466,
+        "delta": -34
+      }
+    ],
+    "Виноградова Ася": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Виноградова Ася",
+        "place": "24",
+        "points": "3",
+        "rating": 1456,
+        "delta": -7
+      },
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Виноградова Ася",
+        "place": "17",
+        "points": "2",
+        "rating": 1463,
+        "delta": -37
+      }
+    ],
+    "Василиса Орехова": [
+      {
+        "date": "2026-08-30",
+        "group": "kids",
+        "category": "kids",
+        "name": "Василиса Орехова",
+        "place": "18",
+        "points": "1",
+        "rating": 1437,
+        "delta": -63
+      }
+    ],
+    "Суханов Алексей": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Суханов Алексей",
+        "place": "2",
+        "points": "6",
+        "rating": 1592,
+        "delta": 92
+      }
+    ],
+    "Владимир Степанов": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Владимир Степанов",
+        "place": "5",
+        "points": "4",
+        "rating": 1519,
+        "delta": 19
+      }
+    ],
+    "Дмитрий Лукин": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Дмитрий Лукин",
+        "place": "8",
+        "points": "4",
+        "rating": 1522,
+        "delta": 22
+      }
+    ],
+    "Азжеуров Виталий": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Азжеуров Виталий",
+        "place": "11",
+        "points": "4",
+        "rating": 1523,
+        "delta": 23
+      }
+    ],
+    "Роман Турпаков": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Роман Турпаков",
+        "place": "14",
+        "points": "3",
+        "rating": 1486,
+        "delta": -14
+      }
+    ],
+    "Римма Нохова": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Римма Нохова",
+        "place": "16",
+        "points": "2",
+        "rating": 1468,
+        "delta": -32
+      },
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Римма Ноххова",
+        "place": "15",
+        "points": "3",
+        "rating": 1483,
+        "delta": -17
+      }
+    ],
+    "Лосев Максим": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Лосев Максим",
+        "place": "16",
+        "points": "2.5",
+        "rating": 1474,
+        "delta": -26
+      }
+    ],
+    "Воронов Руслан": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Воронов Руслан",
+        "place": "17",
+        "points": "2.5",
+        "rating": 1457,
+        "delta": -43
+      }
+    ],
+    "Косарев Алексей": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Косарев Алексей",
+        "place": "18",
+        "points": "2",
+        "rating": 1455,
+        "delta": -45
+      }
+    ],
+    "Сергей Штыкалов": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Сергей Штыкалов",
+        "place": "19",
+        "points": "2",
+        "rating": 1453,
+        "delta": -47
+      }
+    ],
+    "Андрей Касулян": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Андрей Касулян",
+        "place": "20",
+        "points": "1",
+        "rating": 1426,
+        "delta": -74
+      }
+    ],
+    "Петров Никита": [
+      {
+        "date": "2026-10-25",
+        "group": "amateurs",
+        "category": "adults",
+        "name": "Петров Никита",
+        "place": "21",
+        "points": "1",
+        "rating": 1448,
+        "delta": -52
+      }
+    ],
+    "Ольшевский Данил": [
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ольшевский Данил",
+        "place": "3",
+        "points": "4.5",
+        "rating": 1559,
+        "delta": 59
+      }
+    ],
+    "Суханов Лев": [
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Суханов Лев",
+        "place": "8",
+        "points": "3",
+        "rating": 1507,
+        "delta": 7
+      }
+    ],
+    "Ануфриков Игорь": [
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ануфриков Игорь",
+        "place": "9",
+        "points": "3",
+        "rating": 1489,
+        "delta": -11
+      }
+    ],
+    "Муханов Артем": [
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Муханов Артем",
+        "place": "11",
+        "points": "3",
+        "rating": 1501,
+        "delta": 1
+      }
+    ],
+    "Кочетов Григорий": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Кочетов Григорий",
+        "place": "23",
+        "points": "3",
+        "rating": 1465,
+        "delta": -7
+      },
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Кочетков Григорий",
+        "place": "13",
+        "points": "2",
+        "rating": 1472,
+        "delta": -28
+      }
+    ],
+    "Табачников Егор": [
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Табачников Егор",
+        "place": "14",
+        "points": "1",
+        "rating": 1424,
+        "delta": -76
+      }
+    ],
+    "Алиса Петрова": [
+      {
+        "date": "2026-10-25",
+        "group": "kids",
+        "category": "kids",
+        "name": "Алиса Петрова",
+        "place": "15",
+        "points": "1",
+        "rating": 1457,
+        "delta": -43
+      }
+    ],
+    "Бадалов Вагиф": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Бадалов Вагиф",
+        "place": "1",
+        "points": "5",
+        "rating": 1574,
+        "delta": 74
+      }
+    ],
+    "Коволенко Мариэль": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Коволенко Мариэль",
+        "place": "3",
+        "points": "4.5",
+        "rating": 1556,
+        "delta": 56
+      }
+    ],
+    "Коволенко Павел": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Коволенко Павел",
+        "place": "4",
+        "points": "4.5",
+        "rating": 1550,
+        "delta": 50
+      }
+    ],
+    "Рудяк Максим": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Рудяк Максим",
+        "place": "6",
+        "points": "4",
+        "rating": 1545,
+        "delta": 45
+      }
+    ],
+    "Коволенко Лучезар": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Коволенко Лучезар",
+        "place": "7",
+        "points": "4",
+        "rating": 1531,
+        "delta": 31
+      }
+    ],
+    "Шишкин Евгений": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Шишкин Евгений",
+        "place": "8",
+        "points": "4",
+        "rating": 1533,
+        "delta": 33
+      }
+    ],
+    "Александр Кузнецов": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Александр Кузнецов",
+        "place": "9",
+        "points": "3.5",
+        "rating": 1520,
+        "delta": 20
+      }
+    ],
+    "Бояркин Роман": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Бояркин Роман",
+        "place": "10",
+        "points": "3.5",
+        "rating": 1514,
+        "delta": 14
+      }
+    ],
+    "Иордан Попандопуло": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Иордан Попандопуло",
+        "place": "12",
+        "points": "3",
+        "rating": 1500,
+        "delta": 0
+      }
+    ],
+    "Козменко Юрий": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Козменко Юрий",
+        "place": "13",
+        "points": "3",
+        "rating": 1499,
+        "delta": -1
+      }
+    ],
+    "Бузмаков Роман": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Бузмаков Роман",
+        "place": "15",
+        "points": "2",
+        "rating": 1480,
+        "delta": -20
+      }
+    ],
+    "Яблоков Илья": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Яблоков Илья",
+        "place": "17",
+        "points": "2",
+        "rating": 1457,
+        "delta": -43
+      }
+    ],
+    "Погорелова Анжелика": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Погорелова Анжелика",
+        "place": "18",
+        "points": "2",
+        "rating": 1467,
+        "delta": -33
+      }
+    ],
+    "Милешин Никита": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Милешин Никита",
+        "place": "19",
+        "points": "2",
+        "rating": 1466,
+        "delta": -34
+      }
+    ],
+    "Борисов Роман": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Борисов Роман",
+        "place": "20",
+        "points": "2",
+        "rating": 1515,
+        "delta": 15
+      }
+    ],
+    "Иван Александрович Тимошин": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Иван Александрович Тимошин",
+        "place": "21",
+        "points": "1",
+        "rating": 1452,
+        "delta": -48
+      }
+    ],
+    "Пятипратов Сергей": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Пятипратов Сергей",
+        "place": "22",
+        "points": "1",
+        "rating": 1440,
+        "delta": -60
+      }
+    ],
+    "Телегин Артем": [
+      {
+        "date": "2026-12-05",
+        "group": "amateurs",
+        "category": "amateurs",
+        "name": "Телегин Артем",
+        "place": "23",
+        "points": "1",
+        "rating": 1423,
+        "delta": -77
+      }
+    ],
+    "Данил Жердзицкий": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Данил Жердзицкий",
+        "place": "1",
+        "points": "6",
+        "rating": 1593,
+        "delta": 93
+      }
+    ],
+    "Агафонова Татьяна": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Агафонова Татьяна",
+        "place": "2",
+        "points": "5",
+        "rating": 1564,
+        "delta": 64
+      }
+    ],
+    "Самира Султонова": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Самира Султонова",
+        "place": "4",
+        "points": "4",
+        "rating": 1532,
+        "delta": 32
+      }
+    ],
+    "Вероника Брик": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Вероника Брик",
+        "place": "5",
+        "points": "4",
+        "rating": 1533,
+        "delta": 33
+      }
+    ],
+    "Козменко Марика": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Козменко Марика",
+        "place": "6",
+        "points": "4",
+        "rating": 1531,
+        "delta": 31
+      }
+    ],
+    "Таисия Корнильцева": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Таисия Корнильцева",
+        "place": "7",
+        "points": "3.5",
+        "rating": 1513,
+        "delta": 13
+      }
+    ],
+    "Андрей Стилевский": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Андрей Стилевский",
+        "place": "8",
+        "points": "3",
+        "rating": 1501,
+        "delta": 1
+      }
+    ],
+    "Андрей Бурылов": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Андрей Бурылов",
+        "place": "9",
+        "points": "3",
+        "rating": 1501,
+        "delta": 1
+      }
+    ],
+    "Юля Ткач": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Юля Ткач",
+        "place": "13",
+        "points": "3",
+        "rating": 1487,
+        "delta": -13
+      }
+    ],
+    "Антон Бачурин": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Антон Бачурин",
+        "place": "14",
+        "points": "3",
+        "rating": 1484,
+        "delta": -16
+      }
+    ],
+    "Дмитрий Шевченко": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Дмитрий Шевченко",
+        "place": "15",
+        "points": "2.5",
+        "rating": 1483,
+        "delta": -17
+      }
+    ],
+    "Шлычкова Ольга": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Шлычкова Ольга",
+        "place": "17",
+        "points": "2",
+        "rating": 1454,
+        "delta": -46
+      }
+    ],
+    "Ившин Владимир": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Ившин Владимир",
+        "place": "18",
+        "points": "2",
+        "rating": 1515,
+        "delta": 15
+      }
+    ],
+    "Лебецкий Максим": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Лебецкий Максим",
+        "place": "19",
+        "points": "2",
+        "rating": 1499,
+        "delta": -1
+      }
+    ],
+    "Алена Полябина": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Алена Полябина",
+        "place": "20",
+        "points": "1.5",
+        "rating": 1438,
+        "delta": -62
+      }
+    ],
+    "Ангелина Чупена": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Ангелина Чупена",
+        "place": "21",
+        "points": "1",
+        "rating": 1421,
+        "delta": -79
+      }
+    ],
+    "Маркович Людмила Федоровна": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Маркович Людмила Федоровна",
+        "place": "22",
+        "points": "1",
+        "rating": 1468,
+        "delta": -32
+      }
+    ],
+    "Борисова Анна": [
+      {
+        "date": "2026-12-05",
+        "group": "beginners",
+        "category": "beginners",
+        "name": "Борисова Анна",
+        "place": "23",
+        "points": "0.5",
+        "rating": 1452,
+        "delta": -48
+      }
+    ],
+    "Туровский Давид": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Туровский Давид",
+        "place": "1",
+        "points": "6",
+        "rating": 1581,
+        "delta": 81
+      }
+    ],
+    "Анисия Игнатова": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Анисия Игнатова",
+        "place": "2",
+        "points": "6",
+        "rating": 1568,
+        "delta": 68
+      }
+    ],
+    "Нурбаева Мира": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Нурбаева Мира",
+        "place": "3",
+        "points": "6",
+        "rating": 1581,
+        "delta": 81
+      }
+    ],
+    "Кутявин Лев": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Кутявин Лев",
+        "place": "4",
+        "points": "6",
+        "rating": 1586,
+        "delta": 86
+      }
+    ],
+    "Ахмедов Халид": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ахмедов Халид",
+        "place": "6",
+        "points": "5",
+        "rating": 1544,
+        "delta": 44
+      }
+    ],
+    "Карпов Артем": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Карпов Артем",
+        "place": "7",
+        "points": "5",
+        "rating": 1551,
+        "delta": 51
+      }
+    ],
+    "Качалов Николай": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Качалов Николай",
+        "place": "9",
+        "points": "4.5",
+        "rating": 1536,
+        "delta": 36
+      }
+    ],
+    "Аваков Артем": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Аваков Артем",
+        "place": "10",
+        "points": "4.5",
+        "rating": 1533,
+        "delta": 33
+      }
+    ],
+    "Алмазов Самсон": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Алмазов Самсон",
+        "place": "11",
+        "points": "4",
+        "rating": 1517,
+        "delta": 17
+      }
+    ],
+    "Качалов Елизавета": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Качалов Елизавета",
+        "place": "12",
+        "points": "4",
+        "rating": 1527,
+        "delta": 27
+      }
+    ],
+    "София Бояркина": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "София Бояркина",
+        "place": "15",
+        "points": "4",
+        "rating": 1521,
+        "delta": 21
+      }
+    ],
+    "Тимошин Моисей": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Тимошин Моисей",
+        "place": "16",
+        "points": "4",
+        "rating": 1516,
+        "delta": 16
+      }
+    ],
+    "Ермоченков Дмитрий": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ермоченков Дмитрий",
+        "place": "17",
+        "points": "4",
+        "rating": 1515,
+        "delta": 15
+      }
+    ],
+    "Алиса Миронова": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Алиса Миронова",
+        "place": "18",
+        "points": "4",
+        "rating": 1511,
+        "delta": 11
+      }
+    ],
+    "Розалия Коваленко": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Розалия Коваленко",
+        "place": "19",
+        "points": "4",
+        "rating": 1515,
+        "delta": 15
+      }
+    ],
+    "Ужегов Даниил": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ужегов Даниил",
+        "place": "20",
+        "points": "4",
+        "rating": 1508,
+        "delta": 8
+      }
+    ],
+    "Ахмедов Сулейман": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ахмедов Сулейман",
+        "place": "21",
+        "points": "3",
+        "rating": 1485,
+        "delta": -15
+      }
+    ],
+    "Высоцкая Мирослава": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Высоцкая Мирослава",
+        "place": "22",
+        "points": "3",
+        "rating": 1486,
+        "delta": -14
+      }
+    ],
+    "Илья Мезенцев": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Илья Мезенцев",
+        "place": "26",
+        "points": "3",
+        "rating": 1485,
+        "delta": -15
+      }
+    ],
+    "Анацкий Артем": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Анацкий Артем",
+        "place": "27",
+        "points": "3",
+        "rating": 1488,
+        "delta": -12
+      }
+    ],
+    "Литфулина Арина": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Литфулина Арина",
+        "place": "29",
+        "points": "3",
+        "rating": 1483,
+        "delta": -17
+      }
+    ],
+    "Бурмаков Саша": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Бурмаков Саша",
+        "place": "31",
+        "points": "2",
+        "rating": 1448,
+        "delta": -52
+      }
+    ],
+    "Маякова Властелина": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Маякова Властелина",
+        "place": "32",
+        "points": "2",
+        "rating": 1453,
+        "delta": -47
+      }
+    ],
+    "Софотеров Дима": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Софотеров Дима",
+        "place": "33",
+        "points": "2",
+        "rating": 1442,
+        "delta": -58
+      }
+    ],
+    "Ждан Акира": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Ждан Акира",
+        "place": "34",
+        "points": "2",
+        "rating": 1446,
+        "delta": -54
+      }
+    ],
+    "Шкурат Алиса": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Шкурат Алиса",
+        "place": "35",
+        "points": "2",
+        "rating": 1437,
+        "delta": -63
+      }
+    ],
+    "Софотеров Лука": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Софотеров Лука",
+        "place": "36",
+        "points": "2",
+        "rating": 1437,
+        "delta": -63
+      }
+    ],
+    "Игорь Софотеров": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Игорь Софотеров",
+        "place": "37",
+        "points": "2",
+        "rating": 1438,
+        "delta": -62
+      }
+    ],
+    "Козменко Тимофей": [
+      {
+        "date": "2026-12-05",
+        "group": "kids",
+        "category": "kids",
+        "name": "Козменко Тимофей",
+        "place": "39",
+        "points": "1",
+        "rating": 1423,
+        "delta": -77
+      }
+    ]
   }
 };
   root.TournamentRatings = data;

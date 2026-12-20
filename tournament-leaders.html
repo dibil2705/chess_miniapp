@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Список лидеров · Красная Поляна</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="assets/telegram-miniapp.js?v=20261205-2"></script>
+  <script src="assets/telegram-miniapp.js?v=20261220-1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
     }
 
     *, *::before, *::after{ box-sizing:border-box; }
-    html{ min-height:100%; min-height:100svh; min-height:100dvh; background:var(--bg); -webkit-text-size-adjust:100%; }
+    html{ min-height:100%; min-height:100svh; min-height:100dvh; background:var(--bg); -webkit-text-size-adjust:100%; overflow-x:clip; }
     body{
       margin:0;
       min-height:100%;
@@ -40,6 +40,8 @@
         radial-gradient(circle at 50% 112%, rgba(118,150,86,.16), transparent 42%),
         linear-gradient(160deg, #171817 0%, #0f100f 48%, #0a0b0a 100%);
       overflow-x:hidden;
+      overflow-x:clip;
+      touch-action:pan-y;
       -webkit-tap-highlight-color:transparent;
     }
 
@@ -132,7 +134,13 @@
       touch-action:manipulation;
     }
     .category-btn.active{ border-color:rgba(193,145,84,.55); color:#fff6e6; }
-    .rating-panel{ border-radius:16px; overflow:hidden; min-width:0; }
+    .rating-panel.liquid-glass-panel{
+      border-radius:16px; min-width:0; touch-action:pan-y;
+      --liquid-overflow:visible;
+      background:linear-gradient(160deg,#292e32 0%,#1d2123 44%,#171a1a 100%) 0 0/100% 720px no-repeat, #171a1a;
+      backdrop-filter:none; -webkit-backdrop-filter:none;
+    }
+    .rating-panel.liquid-glass-panel::before,.rating-panel.liquid-glass-panel::after{ content:none; }
     .rating-head{ padding:15px 16px; border-bottom:1px solid rgba(255,255,255,.09); }
     .rating-title{ margin:0; font-size:20px; font-weight:600; }
     .rating-note{ margin:5px 0 0; color:rgba(242,238,229,.62); font-size:13px; }
@@ -141,19 +149,29 @@
     .rating-table th{ color:#c3b9ab; font-size:11px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; }
     .rating-table th:nth-child(1){ width:48px; }
     .rating-table th:nth-child(3){ width:64px; }
-    .rating-table th:nth-child(4){ width:55px; }
+    .rating-table th:nth-child(4){ width:76px; }
     .rating-table td:nth-child(1){ color:#c19154; font-weight:700; }
     .rating-table td:nth-child(2){ overflow-wrap:anywhere; font-weight:550; }
     .rating-table th:nth-child(n+3),.rating-table td:nth-child(n+3){ text-align:right; font-variant-numeric:tabular-nums; }
     .rating-table td:nth-child(3){ font-weight:750; color:#fff6e6; }
     .rating-table tr:last-child td{ border-bottom:none; }
     .rating-table tr:nth-child(-n+3) td:nth-child(1){ color:#f4d197; }
-    @media(max-width:360px){ .rating-table th,.rating-table td{ padding:11px 6px; } .rating-table th:nth-child(1){ width:41px; } .rating-table th:nth-child(4){ width:47px; } }
+    .player-name{ display:inline; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; text-decoration:underline; text-decoration-color:rgba(193,145,84,.58); text-underline-offset:3px; cursor:pointer; touch-action:pan-y; overflow-wrap:anywhere; }
+    .history-dialog{ width:min(440px,calc(100% - 24px)); max-height:85vh; max-height:85dvh; margin:auto; padding:18px; border:1px solid rgba(193,145,84,.4); border-radius:18px; background:#1b201f; color:var(--text); overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; }
+    .history-dialog::backdrop{ background:rgba(0,0,0,.7); }
+    .history-header{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:15px; }
+    .history-header h2{ font-size:22px; margin:0; }
+    .history-close{ min-width:42px; min-height:42px; border-radius:50%; font-size:23px; color:inherit; cursor:pointer; }
+    .history-list{ display:grid; gap:10px; }
+    .history-event{ display:grid; gap:7px; padding:14px; border:1px solid rgba(255,255,255,.1); border-radius:12px; background:rgba(255,255,255,.035); color:inherit; text-decoration:none; }
+    .history-event-title{ font-weight:650; }
+    .history-event-info{ font-size:13px; color:rgba(242,238,229,.74); }
+    @media(max-width:360px){ .rating-table th,.rating-table td{ padding:11px 6px; } .rating-table th:nth-child(1){ width:48px; } .rating-table th:nth-child(3){ width:52px; } .rating-table th:nth-child(4){ width:65px; } }
   </style>
   <link rel="stylesheet" href="assets/liquid-glass.css">
-  <script src="assets/tournament-ratings.js?v=20261205-2"></script>
+  <script src="assets/tournament-ratings.js?v=20261220-1"></script>
 </head>
-<body>
+<body data-miniapp-document-scroll>
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
     <filter id="liquid-glass-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="8" result="noise"></feTurbulence>
@@ -193,6 +211,14 @@
     </section>
   </main>
 
+  <dialog class="history-dialog" id="historyDialog" aria-labelledby="historyName">
+    <div class="history-header">
+      <h2 id="historyName"></h2>
+      <button type="button" class="history-close liquid-glass-pill" id="historyClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </dialog>
+
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg){
@@ -224,6 +250,33 @@
 
     const groupTitles = {amateurs:'Любители', beginners:'Новички', kids:'Дети'};
     const groupButtons = document.querySelectorAll('.category-btn');
+    const historyDialog = document.getElementById('historyDialog');
+    function showHistory(name){
+      document.getElementById('historyName').textContent = name;
+      const list = document.getElementById('historyList');
+      list.replaceChildren();
+      for (const event of TournamentRatings.histories[name] || []){
+        const link = document.createElement('a');
+        link.className = 'history-event';
+        link.href = `tournament-${event.date}.html?category=${encodeURIComponent(event.category)}&player=${encodeURIComponent(event.name)}`;
+        const title = document.createElement('span');
+        title.className = 'history-event-title';
+        title.textContent = event.date.split('-').reverse().join('.') + ' · ' + groupTitles[event.group];
+        const info = document.createElement('span');
+        info.className = 'history-event-info';
+        const details = [`Место: ${event.place}`];
+        if (event.points !== null) details.push(`Очки: ${event.points}`);
+        if (event.rating !== null) details.push(`Elo: ${event.rating} (${event.delta > 0 ? '+' : ''}${event.delta})`);
+        info.textContent = details.join(' · ');
+        link.appendChild(title);
+        link.appendChild(info);
+        list.appendChild(link);
+      }
+      historyDialog.showModal();
+      historyDialog.scrollTop = 0;
+    }
+    document.getElementById('historyClose').addEventListener('click', () => historyDialog.close());
+    historyDialog.addEventListener('click', event => { if (event.target === historyDialog) historyDialog.close(); });
     function renderLeaders(group){
       const players = TournamentRatings.leaderboards[group];
       document.getElementById('ratingTitle').textContent = groupTitles[group];
@@ -236,9 +289,18 @@
         if (player.rating !== previousRating) place = index + 1;
         previousRating = player.rating;
         const row = document.createElement('tr');
-        for (const value of [place,player.name,player.rating,player.games]){
+        for (const [index,value] of [place,player.name,player.rating,player.games].entries()){
           const cell = document.createElement('td');
-          cell.textContent = value;
+          if (index === 1){
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'player-name';
+            button.textContent = value;
+            button.addEventListener('click', () => showHistory(player.name));
+            cell.appendChild(button);
+          } else {
+            cell.textContent = value;
+          }
           row.appendChild(cell);
         }
         body.appendChild(row);

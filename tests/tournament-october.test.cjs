@@ -15,7 +15,7 @@ function loadPage(){
     getElementById(id){ if (!nodes.has(id)) nodes.set(id, element()); return nodes.get(id); },
     querySelectorAll(){ return []; }, addEventListener(){}, body:element()
   };
-  const context = vm.createContext({document, window:{}, ChessSwiss:{calculateStandings}, TournamentElo, TournamentRatings});
+  const context = vm.createContext({document, window:{}, URLSearchParams, ChessSwiss:{calculateStandings}, TournamentElo, TournamentRatings});
   const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
   vm.runInContext(code, context);
   const data = JSON.parse(vm.runInContext('JSON.stringify(tournamentData)', context));

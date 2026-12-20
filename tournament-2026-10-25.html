@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Турнир 25.10.26</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="assets/telegram-miniapp.js?v=20261205-2"></script>
+  <script src="assets/telegram-miniapp.js?v=20261220-1"></script>
   <style>
     @font-face{
       font-family:"LiteraturnayaMenu";
@@ -319,7 +319,7 @@
   <link rel="stylesheet" href="assets/liquid-glass.css">
   <script src="assets/tournament-swiss.js?v=20261029-2"></script>
   <script src="assets/tournament-elo.js?v=20261205-2"></script>
-  <script src="assets/tournament-ratings.js?v=20261205-2"></script>
+  <script src="assets/tournament-ratings.js?v=20261220-1"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -1703,7 +1703,15 @@
     }
 
     installTapScaleFeedback();
+    const requested = new URLSearchParams(window.location?.search || '');
+    const requestedCategory = requested.get('category');
+    if (requestedCategory && Object.hasOwn(tournamentData, requestedCategory)){
+      activeCategory = requestedCategory;
+      document.querySelectorAll('.category-btn').forEach(button => button.classList.toggle('active', button.dataset.category === activeCategory));
+    }
     renderCategory();
+    const requestedPlayer = requested.get('player');
+    if (requestedPlayer && getActiveData().rounds?.length) openProfile(requestedPlayer);
   </script>
 
 
