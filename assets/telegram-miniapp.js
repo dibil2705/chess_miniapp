@@ -1,7 +1,7 @@
 (function(){
   'use strict';
 
-  const APP_VERSION = '20261220-1';
+  const APP_VERSION = '20261220-2';
   const tg = window.Telegram?.WebApp;
   const root = document.documentElement;
   let scrollRoot = null;
