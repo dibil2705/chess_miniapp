@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Турнир 25.10.26</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="assets/telegram-miniapp.js?v=20261220-2"></script>
+  <script src="assets/telegram-miniapp.js?v=20261220-3"></script>
   <style>
     @font-face{
       font-family:"LiteraturnayaMenu";
@@ -317,8 +317,8 @@
 
   </style>
   <link rel="stylesheet" href="assets/liquid-glass.css">
-  <link rel="stylesheet" href="assets/tournament-report.css?v=20261220-2">
-  <script defer src="assets/tournament-report.js?v=20261220-2"></script>
+  <link rel="stylesheet" href="assets/tournament-report.css?v=20261220-3">
+  <script defer src="assets/tournament-report.js?v=20261220-3"></script>
   <script src="assets/tournament-swiss.js?v=20261029-2"></script>
   <script src="assets/tournament-elo.js?v=20261205-2"></script>
   <script src="assets/tournament-ratings.js?v=20261220-1"></script>
@@ -345,15 +345,8 @@
     </header>
     <p class="subtitle">Турнир Красная Поляна</p>
 
-    <details class="tournament-report" id="tournamentReport">
-      <summary class="report-summary">
-        <span><span class="report-title">Фото и видеоотчёт</span><span class="report-count">1 фотография · 1 видео</span></span>
-        <span class="report-chevron" aria-hidden="true"></span>
-        <span class="report-preview" aria-hidden="true">
-          <img src="assets/tournament-media/2026-10-25/photo-329.jpg" alt="" loading="lazy" decoding="async">
-          <span class="report-video-preview"><img src="assets/tournament-media/2026-10-25/video-330.jpg" alt="" loading="lazy" decoding="async"><span class="report-play"></span></span>
-        </span>
-      </summary>
+    <section class="tournament-report" id="tournamentReport" aria-labelledby="reportTitle">
+      <h2 class="report-heading report-title" id="reportTitle">Фото и видеоотчёт</h2>
       <div class="report-body">
         <div class="report-grid">
           <a class="report-item report-photo" href="assets/tournament-media/2026-10-25/photo-329.jpg"><img src="assets/tournament-media/2026-10-25/photo-329.jpg" alt="Фотография турнира 1" loading="lazy" decoding="async"></a>
@@ -363,7 +356,7 @@
           <a href="https://t.me/chesspolyana/329" target="_blank" rel="noopener" data-report-telegram>Отчёт в Telegram</a>
         </div>
       </div>
-    </details>
+    </section>
 
     <div class="category-tabs" aria-label="Категории турнира">
       <button class="category-btn liquid-glass tap-scale active" type="button" data-category="adults">Взрослые</button>
