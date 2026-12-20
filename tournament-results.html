@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Турниры Красная Поляна</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="assets/telegram-miniapp.js?v=20260514-1"></script>
+  <script src="assets/telegram-miniapp.js?v=20261205-2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet">
@@ -88,6 +88,9 @@
       transform:translateX(-1px);
     }
     .back-link:active{ transform:scale(.965); }
+
+    .leaders-link{ left:auto; right:10px; }
+    .leaders-link svg{ transform:none; }
 
     .page-title{
       margin:0;
@@ -177,6 +180,12 @@
     </svg>
   </a>
 
+  <a class="back-link leaders-link liquid-glass-pill tap-scale" href="tournament-leaders.html" aria-label="Список лидеров" title="Список лидеров">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6"/>
+    </svg>
+  </a>
+
   <main class="page">
     <header>
       <h1 class="page-title">Турниры Красная Поляна</h1>
@@ -206,7 +215,7 @@
           <span>7 июня</span>
           <span class="arrow" aria-hidden="true"></span>
         </a>
-        <a class="tournament-card liquid-glass tap-scale" href="tournament-2026-05-10.html?v=20260514-1" data-miniapp-versioned="1">
+        <a class="tournament-card liquid-glass tap-scale" href="tournament-2026-05-10.html">
           <span>10 мая</span>
           <span class="arrow" aria-hidden="true"></span>
         </a>

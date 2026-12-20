@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Турнир 10.05.26</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="assets/telegram-miniapp.js?v=20260731-2"></script>
+  <script src="assets/telegram-miniapp.js?v=20261205-2"></script>
   <style>
     @font-face{
       font-family:"LiteraturnayaMenu";
@@ -429,6 +429,8 @@
     }
   </style>
   <link rel="stylesheet" href="assets/liquid-glass.css">
+  <script src="assets/tournament-elo.js?v=20261205-2"></script>
+  <script src="assets/tournament-ratings.js?v=20261205-2"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -1166,6 +1168,10 @@
 };
     let activeCategory = 'kids';
 
+    for (const [key, category] of Object.entries(tournamentData)){
+      category.initialRatings = TournamentRatings.initialRatings['2026-05-10'][key];
+    }
+
     function escapeHtml(value){
       return String(value).replace(/[&<>"']/g, (char) => ({
         '&':'&amp;',
@@ -1183,65 +1189,8 @@
       return 'Bye';
     }
 
-    function gameScoreFor(score, color){
-      if (score === '\u00bd:\u00bd') return 0.5;
-      if (score === '1:0') return color === '\u0411\u0435\u043b\u044b\u0435' ? 1 : 0;
-      if (score === '0:1') return color === '\u0427\u0435\u0440\u043d\u044b\u0435' ? 1 : 0;
-      return null;
-    }
-
-    function expectedScore(playerRating, opponentRating){
-      return 1 / (1 + 10 ** ((opponentRating - playerRating) / 400));
-    }
-
     function calculateElo(category){
-      const ratings = new Map();
-      const profiles = new Map();
-      const ensurePlayer = (name) => {
-        if (!name) return;
-        if (!ratings.has(name)) ratings.set(name, 1500);
-        if (!profiles.has(name)) profiles.set(name, { before: 1500, after: 1500, delta: 0, games: new Map() });
-      };
-
-      category.standings.forEach(([, name]) => ensurePlayer(name));
-      category.rounds.forEach((games) => {
-        games.forEach(([white, black]) => {
-          ensurePlayer(white);
-          ensurePlayer(black);
-        });
-      });
-
-      category.rounds.forEach((games, roundIndex) => {
-        const pending = [];
-        games.forEach(([white, black, score]) => {
-          if (!black || !ratings.has(white) || !ratings.has(black)) return;
-          const whiteRating = ratings.get(white);
-          const blackRating = ratings.get(black);
-          const whiteScore = gameScoreFor(score, '\u0411\u0435\u043b\u044b\u0435');
-          const blackScore = gameScoreFor(score, '\u0427\u0435\u0440\u043d\u044b\u0435');
-          if (whiteScore === null || blackScore === null) return;
-          const whiteDelta = 32 * (whiteScore - expectedScore(whiteRating, blackRating));
-          const blackDelta = 32 * (blackScore - expectedScore(blackRating, whiteRating));
-          pending.push({ name:white, oldRating:whiteRating, delta:whiteDelta, round:roundIndex + 1 });
-          pending.push({ name:black, oldRating:blackRating, delta:blackDelta, round:roundIndex + 1 });
-        });
-        pending.forEach(({ name, oldRating, delta, round }) => {
-          const nextRating = oldRating + delta;
-          ratings.set(name, nextRating);
-          const profile = profiles.get(name);
-          profile.games.set(round, {
-            before: Math.round(oldRating),
-            delta: Math.round(delta),
-            after: Math.round(nextRating)
-          });
-        });
-      });
-
-      profiles.forEach((profile, name) => {
-        profile.after = Math.round(ratings.get(name) ?? profile.before);
-        profile.delta = profile.after - profile.before;
-      });
-      return profiles;
+      return TournamentElo.calculateElo(category);
     }
 
     function formatSigned(value){
