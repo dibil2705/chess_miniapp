@@ -1,0 +1,61 @@
+.tournament-report {
+  min-width: 0;
+  border: 1px solid rgba(193,145,84,.34);
+  border-radius: 16px;
+  background: linear-gradient(155deg,#292e32,#1d2123 65%,#171a1a);
+  box-shadow: 0 12px 30px rgba(0,0,0,.24);
+}
+
+.report-summary {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  cursor: pointer;
+  list-style: none;
+  touch-action: pan-y;
+}
+
+.report-summary::-webkit-details-marker { display: none; }
+.report-title { display: block; font-size: 19px; font-weight: 650; }
+.report-count { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.report-chevron { width: 10px; height: 10px; margin-right: 5px; border-right: 2px solid #d5b17d; border-bottom: 2px solid #d5b17d; transform: rotate(45deg); }
+.tournament-report[open] .report-chevron { transform: rotate(225deg); }
+.report-preview { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 5px; }
+.report-preview img { width: 100%; height: clamp(76px,23vw,124px); object-fit: cover; border-radius: 8px; background: #141816; display: block; }
+.report-preview .report-video-preview { position: relative; min-width: 0; }
+.report-preview .report-video-preview img { object-position: center; }
+.report-preview .report-video-preview:only-child img { height: clamp(94px,30vw,150px); object-fit: contain; }
+.tournament-report[open] .report-preview { display: none; }
+.report-body { padding: 0 14px 14px; }
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,130px),1fr)); gap: 8px; }
+.report-item { position: relative; display: block; min-width: 0; overflow: hidden; border-radius: 10px; background: #141816; color: var(--text); text-decoration: none; }
+.report-item img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.report-item.report-video img { object-fit: contain; }
+.report-item.report-video:only-child img { aspect-ratio: 16/9; max-height: 260px; }
+.report-play { position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; border-radius: 50%; transform: translate(-50%,-50%); background: rgba(15,17,17,.83); border: 1px solid rgba(255,255,255,.55); display: grid; place-items: center; }
+.report-play::before { content: ''; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid #fff; margin-left: 3px; }
+.report-video .report-play { top: calc(50% - 14px); }
+.report-video-label { display: block; padding: 8px 6px; text-align: center; font-size: 12px; color: #f2eee5; background: #252a2a; }
+.report-sources { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; }
+.report-sources a { color: #e0b980; text-underline-offset: 3px; padding: 6px 0; }
+.report-summary:focus-visible, .report-item:focus-visible, .report-sources a:focus-visible { outline: 2px solid #d5b17d; outline-offset: 2px; }
+
+.report-viewer { position: fixed; inset: 0; width: min(96vw,920px); max-width: 100%; max-height: 92vh; max-height: 92dvh; margin: auto; padding: 12px; color: #f2eee5; background: #181c1b; border: 1px solid rgba(193,145,84,.44); border-radius: 16px; overflow: auto; }
+.report-viewer::backdrop { background: rgba(0,0,0,.84); }
+.report-viewer-head, .report-viewer-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.report-viewer-head { margin-bottom: 10px; }
+.report-viewer-title { font-size: 16px; font-weight: 650; }
+.report-viewer img { display: block; width: 100%; max-height: 68vh; max-height: 68dvh; object-fit: contain; background: #101210; border-radius: 8px; touch-action: pan-y; }
+.report-viewer-controls { margin-top: 10px; }
+.report-viewer button { min-width: 44px; min-height: 44px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; background: #2a3030; color: inherit; font: inherit; font-size: 24px; cursor: pointer; }
+.report-viewer button:disabled { opacity: .35; cursor: default; }
+.report-viewer-count { color: #d3c8b7; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 360px) {
+  .report-summary { padding: 12px; }
+  .report-body { padding: 0 12px 12px; }
+  .report-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .report-grid > :only-child { grid-column: 1 / -1; }
+}

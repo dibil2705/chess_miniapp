@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Турниры Красная Поляна</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="assets/telegram-miniapp.js?v=20261220-1"></script>
+  <script src="assets/telegram-miniapp.js?v=20261220-2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet">
@@ -147,6 +147,8 @@
       touch-action:manipulation;
     }
     .tournament-card:active{ transform:scale(.965); }
+    .tournament-card-date{ display:block; }
+    .tournament-card-report{ display:block; margin-top:5px; font-size:13px; font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif; color:#d5b17d; }
     .arrow{
       width:16px;
       height:16px;
@@ -196,27 +198,27 @@
       <h2 id="tournamentListTitle" class="section-title">Список турниров</h2>
       <div class="tournament-list">
         <a class="tournament-card liquid-glass tap-scale" href="tournament-2026-12-05.html">
-          <span>5 декабря</span>
+          <span><span class="tournament-card-date">5 декабря</span><span class="tournament-card-report">Видеоотчёт</span></span>
           <span class="arrow" aria-hidden="true"></span>
         </a>
         <a class="tournament-card liquid-glass tap-scale" href="tournament-2026-10-25.html">
-          <span>25 октября</span>
+          <span><span class="tournament-card-date">25 октября</span><span class="tournament-card-report">Фото и видеоотчёт</span></span>
           <span class="arrow" aria-hidden="true"></span>
         </a>
         <a class="tournament-card liquid-glass tap-scale" href="tournament-2026-08-30.html">
-          <span>30 августа</span>
+          <span><span class="tournament-card-date">30 августа</span><span class="tournament-card-report">Фотоотчёт · 20 фотографий</span></span>
           <span class="arrow" aria-hidden="true"></span>
         </a>
         <a class="tournament-card liquid-glass tap-scale" href="tournament-2026-07-26.html">
-          <span>26 июля</span>
+          <span><span class="tournament-card-date">26 июля</span><span class="tournament-card-report">Фотоотчёт · 20 фотографий</span></span>
           <span class="arrow" aria-hidden="true"></span>
         </a>
         <a class="tournament-card liquid-glass tap-scale" href="tournament-2026-06-07.html">
-          <span>7 июня</span>
+          <span><span class="tournament-card-date">7 июня</span><span class="tournament-card-report">Фотоотчёт · 16 фотографий</span></span>
           <span class="arrow" aria-hidden="true"></span>
         </a>
         <a class="tournament-card liquid-glass tap-scale" href="tournament-2026-05-10.html">
-          <span>10 мая</span>
+          <span><span class="tournament-card-date">10 мая</span><span class="tournament-card-report">Фотоотчёт · 16 фотографий</span></span>
           <span class="arrow" aria-hidden="true"></span>
         </a>
       </div>
@@ -252,7 +254,7 @@
     }
     installTapScaleFeedback();
 
-    // Preload tournament subpages immediately after opening results page.
+    // Prefetch the HTML without loading every tournament's photo gallery.
     (function preloadTournamentSubpages(){
       const links = Array.from(document.querySelectorAll('.tournament-list a[href]'))
         .map((a) => a.getAttribute('href'))
@@ -264,24 +266,12 @@
 
       if (!links.length) return;
 
-      const preloadHost = document.createElement('div');
-      preloadHost.style.display = 'none';
-      preloadHost.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(preloadHost);
-
       links.forEach((href) => {
         const prefetch = document.createElement('link');
         prefetch.rel = 'prefetch';
         prefetch.as = 'document';
         prefetch.href = href;
         document.head.appendChild(prefetch);
-
-        const frame = document.createElement('iframe');
-        frame.src = href;
-        frame.loading = 'eager';
-        frame.tabIndex = -1;
-        frame.setAttribute('aria-hidden', 'true');
-        preloadHost.appendChild(frame);
       });
     })();
   </script>
