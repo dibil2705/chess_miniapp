@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Турнир 26.07.26</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="assets/telegram-miniapp.js?v=20260731-2"></script>
+  <script src="assets/telegram-miniapp.js?v=20261205-2"></script>
   <style>
     @font-face{
       font-family:"LiteraturnayaMenu";
@@ -436,6 +436,8 @@
     }
   </style>
   <link rel="stylesheet" href="assets/liquid-glass.css">
+  <script src="assets/tournament-elo.js?v=20261205-2"></script>
+  <script src="assets/tournament-ratings.js?v=20261205-2"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -497,13 +499,6 @@
       "adults": {
             "title": "\u0412\u0437\u0440\u043e\u0441\u043b\u044b\u0435",
             "note": "",
-            "initialRatings": {
-                  "\u0428\u0430\u043c\u0448\u0443\u0440 \u0421\u0432\u0435\u0442\u043b\u0430\u043d\u0430": 1512,
-                  "\u0425\u043c\u0430\u0440\u0438\u043d \u0410\u043b\u0435\u043a\u0441\u0435\u0439": 1544,
-                  "\u0425\u043c\u0430\u0440\u0438\u043d \u0410\u043d\u0434\u0440\u0435\u0439": 1517,
-                  "\u0415\u043b\u044c\u0446\u043e\u0432 \u0414\u043c\u0438\u0442\u0440\u0438\u0439": 1501,
-                  "\u0421\u0442\u0435\u0446\u043a\u0438\u0439 \u0412\u043b\u0430\u0434": 1484
-            },
             "standings": [
                   [
                         "1",
@@ -1020,13 +1015,6 @@
       title: 'Дети',
       note: '',
       tiebreakLabels: ['BHC1', 'BH', 'SB', 'PS', 'DE', 'WIN', 'BWG'],
-      initialRatings: {
-        'Алекс Катамадзе': 1548,
-        'Гезолян Давид': 1516,
-        'Акопян Михаил': 1516,
-        'Гезолян Тигран': 1484,
-        'Ананядий Триандофил': 1483
-      },
       standings: [
         ['1', 'Алекс Катамадзе', '5', '23', '26', '21', '20', '0', '5', '3'],
         ['2', 'Гезолян Давид', '5', '21.5', '23.5', '18.5', '19', '0', '5', '3'],
@@ -1144,15 +1132,6 @@
       title: 'Взрослые',
       note: '',
       tiebreakLabels: ['BHC1', 'BH', 'SB', 'PS'],
-      initialRatings: {
-        'Михаил Сорокин': 1578,
-        'Хмарин Алексей': 1582,
-        'Одарахим Алиев': 1549,
-        'Демченко Сергей': 1517,
-        'Кирпичев Андрей': 1502,
-        'Хмарин Андрей Викторович': 1499,
-        'Ковалев Алексей': 1440
-      },
       standings: [
         ['1', 'Михаил Сорокин', '5', '19', '20', '15.5', '16'],
         ['2', 'Хмарин Алексей', '4.5', '20', '23', '17', '19'],
@@ -1225,6 +1204,10 @@
 
     let activeCategory = 'kids';
 
+    for (const [key, category] of Object.entries(tournamentData)){
+      category.initialRatings = TournamentRatings.initialRatings['2026-07-26'][key];
+    }
+
     function escapeHtml(value){
       return String(value).replace(/[&<>"']/g, (char) => ({
         '&':'&amp;',
@@ -1242,66 +1225,8 @@
       return 'Bye';
     }
 
-    function gameScoreFor(score, color){
-      if (score === '\u00bd:\u00bd') return 0.5;
-      if (score === '1:0') return color === '\u0411\u0435\u043b\u044b\u0435' ? 1 : 0;
-      if (score === '0:1') return color === '\u0427\u0435\u0440\u043d\u044b\u0435' ? 1 : 0;
-      return null;
-    }
-
-    function expectedScore(playerRating, opponentRating){
-      return 1 / (1 + 10 ** ((opponentRating - playerRating) / 400));
-    }
-
     function calculateElo(category){
-      const ratings = new Map();
-      const profiles = new Map();
-      const ensurePlayer = (name) => {
-        if (!name) return;
-        const initialRating = category.initialRatings?.[name] ?? 1500;
-        if (!ratings.has(name)) ratings.set(name, initialRating);
-        if (!profiles.has(name)) profiles.set(name, { before: initialRating, after: initialRating, delta: 0, games: new Map() });
-      };
-
-      (category.standings || []).forEach(([, name]) => ensurePlayer(name));
-      (category.rounds || []).forEach((games) => {
-        games.forEach(([white, black]) => {
-          ensurePlayer(white);
-          ensurePlayer(black);
-        });
-      });
-
-      (category.rounds || []).forEach((games, roundIndex) => {
-        const pending = [];
-        games.forEach(([white, black, score]) => {
-          if (!black || !ratings.has(white) || !ratings.has(black)) return;
-          const whiteRating = ratings.get(white);
-          const blackRating = ratings.get(black);
-          const whiteScore = gameScoreFor(score, '\u0411\u0435\u043b\u044b\u0435');
-          const blackScore = gameScoreFor(score, '\u0427\u0435\u0440\u043d\u044b\u0435');
-          if (whiteScore === null || blackScore === null) return;
-          const whiteDelta = 32 * (whiteScore - expectedScore(whiteRating, blackRating));
-          const blackDelta = 32 * (blackScore - expectedScore(blackRating, whiteRating));
-          pending.push({ name:white, oldRating:whiteRating, delta:whiteDelta, round:roundIndex + 1 });
-          pending.push({ name:black, oldRating:blackRating, delta:blackDelta, round:roundIndex + 1 });
-        });
-        pending.forEach(({ name, oldRating, delta, round }) => {
-          const nextRating = oldRating + delta;
-          ratings.set(name, nextRating);
-          const profile = profiles.get(name);
-          profile.games.set(round, {
-            before: Math.round(oldRating),
-            delta: Math.round(delta),
-            after: Math.round(nextRating)
-          });
-        });
-      });
-
-      profiles.forEach((profile, name) => {
-        profile.after = Math.round(ratings.get(name) ?? profile.before);
-        profile.delta = profile.after - profile.before;
-      });
-      return profiles;
+      return TournamentElo.calculateElo(category);
     }
 
     function formatSigned(value){

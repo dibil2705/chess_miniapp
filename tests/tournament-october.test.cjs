@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const {calculateStandings} = require('../assets/tournament-swiss.js');
+const TournamentElo = require('../assets/tournament-elo.js');
+const TournamentRatings = require('../assets/tournament-ratings.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../tournament-2026-10-25.html'), 'utf8');
 function loadPage(){
@@ -13,7 +15,7 @@ function loadPage(){
     getElementById(id){ if (!nodes.has(id)) nodes.set(id, element()); return nodes.get(id); },
     querySelectorAll(){ return []; }, addEventListener(){}, body:element()
   };
-  const context = vm.createContext({document, window:{}, ChessSwiss:{calculateStandings}});
+  const context = vm.createContext({document, window:{}, ChessSwiss:{calculateStandings}, TournamentElo, TournamentRatings});
   const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
   vm.runInContext(code, context);
   const data = JSON.parse(vm.runInContext('JSON.stringify(tournamentData)', context));
